@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
 	滑稽特遣队（青2的羁绊）
-	目前成员只有「无限疯太阳能员工」，
+	目前成员有「无限疯太阳能员工」和「随叫随到」，
 	效果还没做，先占个位。
 	以后加成员：往 bondTraits 里继续加特性 defName。
 	加等级：comps 里的 stages 和下面 HediffDef 的 stages 要一起改。
@@ -10,7 +10,7 @@
 	<HediffDef>
 		<defName>FRIENDMEME_Bond_ClownTaskForce</defName>
 		<label>滑稽特遣队</label>
-		<description>一群凑在一起就特别滑稽的家伙。\n\n&lt;color=#00FF00&gt;【羁绊】\n - 成员：无限疯太阳能员工&lt;/color&gt;</description>
+		<description>一群凑在一起就特别滑稽的家伙。\n\n&lt;color=#00FF00&gt;【羁绊】\n - 成员：无限疯太阳能员工、随叫随到&lt;/color&gt;</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(1.0, 0.78, 0.2)</defaultLabelColor>
 		<isBad>false</isBad>
@@ -23,6 +23,7 @@
 				<highlightColor>0,255,0</highlightColor>
 				<bondTraits>
 					<li>FRIENDMEME_InfiniteSolarStaff</li>
+					<li>FRIENDMEME_OnCall</li>
 				</bondTraits>
 				<stages>
 					<!-- 有 1 个成员就算集结。效果以后再加 -->

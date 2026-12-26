@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	随叫随到
+	约他做事总说「随叫随到，马上，8点来」，然后不见踪影。
+	被征召时发呆 4 秒才开始听指挥，每次征召还有 5% 概率直接取消征召。
+	实现在 Source/Features/OnCall/；青2的稀有度、标签和羁绊在 1.7-QingCompat 的补丁里。
+-->
+<Defs>
+	<TraitDef>
+		<defName>FRIENDMEME_OnCall</defName>
+		<commonality>0.15</commonality>
+		<degreeDatas>
+			<li>
+				<label>随叫随到</label>
+				<description>约{PAWN_nameDef}去做点什么的时候，{PAWN_pronoun}总是说「随叫随到，马上，8点来」，然后就不见踪影。\n\n&lt;color=#00FF00&gt;【效果】\n - 被征召后要愣 4 秒才听指挥。\n - 每次被征召，有 5% 的概率直接取消征召。&lt;/color&gt;</description>
+				<statOffsets>
+					<WorkSpeedGlobal>-0.08</WorkSpeedGlobal>
+				</statOffsets>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+</Defs>

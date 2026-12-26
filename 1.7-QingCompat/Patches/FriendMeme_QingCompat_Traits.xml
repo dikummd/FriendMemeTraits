@@ -27,4 +27,26 @@
 			</li>
 		</value>
 	</Operation>
+
+	<!-- 随叫随到：B 档稀有度 + 「好友梗」标签 + 「滑稽特遣队」羁绊状态 -->
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/TraitDef[defName="FRIENDMEME_OnCall"]</xpath>
+		<value>
+			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
+				<rarity>B</rarity>
+			</li>
+			<li Class="QING_Traits.TraitPool.TraitPoolTagsExtension">
+				<tags>
+					<li>FRIENDMEME_TraitTag_Meme</li>
+				</tags>
+			</li>
+			<li Class="QING_Traits.TraitHediffExtension">
+				<hediffApplications>
+					<li>
+						<hediffDef>FRIENDMEME_Bond_ClownTaskForce</hediffDef>
+					</li>
+				</hediffApplications>
+			</li>
+		</value>
+	</Operation>
 </Patch>

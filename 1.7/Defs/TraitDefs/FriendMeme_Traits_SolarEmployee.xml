@@ -14,7 +14,7 @@
 		<degreeDatas>
 			<li>
 				<label>无限疯太阳能员工</label>
-				<description>{PAWN_nameDef}以前在「无限疯太阳能板公司」上过班。不知道为什么，只要{PAWN_pronoun}在场，太阳能板到了晚上也能发电。离职之后还落下了两样毛病：白天犯困、晚上来劲，还成了走火入魔的推销员，逮着谁都要安利太阳能板。\n\n&lt;color=#00FF00&gt;【能力】\n - 地图上有带此特性的人时，太阳能板夜里也能满功率发电。\n - 屋顶盖住的太阳能板照样不发电。&lt;/color&gt;\n&lt;color=#FF7F7F&gt;【副作用】\n - 昼伏夜出：白天全局工作速度 -20%，研究速度 -15%，心情 -3。\n - 走火入魔的推销员：社交效果 -20%，谈判能力 -15%，贸易价格改善 -8%。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}以前在「无限疯太阳能板公司」上过班。不知道为什么，只要{PAWN_pronoun}在场，太阳能板到了晚上也能发电。\n\n&lt;color=#00FF00&gt;【能力】\n - 地图上有带此特性的人时，太阳能板夜里也能满功率发电。\n - 屋顶盖住的太阳能板照样不发电。&lt;/color&gt;</description>
 				<statOffsets>
 					<SocialImpact>-0.20</SocialImpact>
 					<NegotiationAbility>-0.15</NegotiationAbility>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!--
+		无限疯太阳能员工的「昼伏夜出」白天状态。
+		由 DaytimeDrowsinessManager 在天亮时挂上、天黑或离开地图时摘掉；
+		属性惩罚写在这里，游戏的状态提示会自己列出来。
+	-->
+	<HediffDef>
+		<defName>FRIENDMEME_Hediff_DaytimeDrowsiness</defName>
+		<label>昼伏夜出</label>
+		<description>白天犯困，晚上来劲。天不黑的时候，工作速度和研究速度都会变慢。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<isBad>true</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<stages>
+			<li>
+				<label>白天犯困</label>
+				<minSeverity>0</minSeverity>
+				<statOffsets>
+					<WorkSpeedGlobal>-0.20</WorkSpeedGlobal>
+					<ResearchSpeed>-0.15</ResearchSpeed>
+				</statOffsets>
+			</li>
+		</stages>
+	</HediffDef>
+</Defs>

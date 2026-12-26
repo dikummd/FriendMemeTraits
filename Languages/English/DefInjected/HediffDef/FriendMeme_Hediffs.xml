@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- EN: 昼伏夜出 -->
+	<FRIENDMEME_Hediff_DaytimeDrowsiness.label>Nightshift Drowsiness</FRIENDMEME_Hediff_DaytimeDrowsiness.label>
+	<!-- EN: 白天犯困，晚上来劲。天不黑的时候，工作速度和研究速度都会变慢。 -->
+	<FRIENDMEME_Hediff_DaytimeDrowsiness.description>Drowsy by day, wired by night. While the sky is bright, work speed and research speed are reduced.</FRIENDMEME_Hediff_DaytimeDrowsiness.description>
+	<!-- EN: 白天犯困 -->
+	<FRIENDMEME_Hediff_DaytimeDrowsiness.stages.0.label>Drowsy in daylight</FRIENDMEME_Hediff_DaytimeDrowsiness.stages.0.label>
+</LanguageData>

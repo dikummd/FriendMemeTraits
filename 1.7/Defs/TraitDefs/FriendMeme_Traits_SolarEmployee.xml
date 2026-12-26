@@ -2,7 +2,8 @@
 <!--
 	无限疯太阳能员工
 	地图上有带这个特性的人时，夜里的太阳能板也照常满功率发电（屋顶还是挡光）。
-	副作用一：昼伏夜出——白天工作速度 -20%、研究速度 -15%、心情 -3（见 Source/Features/SolarEmployee/ 和 ThoughtDefs）。
+	副作用一：昼伏夜出——白天挂 FRIENDMEME_Hediff_DaytimeDrowsiness（工作速度 -20%、研究速度 -15%），
+	          并有「白天犯困」的 -3 心情 Thought（见 1.7/Defs/HediffDefs、ThoughtDefs 与 Source/Features/SolarEmployee/）。
 	副作用二：走火入魔的推销员——社交效果 -20%、谈判能力 -15%、贸易价格改善 -8%。
 	发电补丁在 Source/Features/SolarEmployee/；青2的稀有度、标签和羁绊在 1.7-QingCompat。
 -->

@@ -46,6 +46,12 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1 -Deploy
 
 暂时定的数：特性自然生成权重 0.2；青2 里是 R 档；地图上任何阵营的活人都能触发；屋顶照旧挡光。
 
+## 致谢
+
+- [青的更多特性2](https://steamcommunity.com/sharedfiles/filedetails/?id=3660313939) 的青茗、trigger：羁绊、稀有度和标签这套东西是借他们的，没有这个模组就没有联动这部分。
+- [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077) 的 pardeike：这模组离不开它。
+- RimWorld 和 Ludeon Studios，还有一起想梗的各位朋友。
+
 ## 其他
 
 只支持 RimWorld 1.7。

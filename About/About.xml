@@ -12,7 +12,9 @@
 · 无限疯太阳能员工：以前在「无限疯太阳能板公司」上过班。只要地图上有带这个特性的人，夜里太阳能板也能满功率发电。
 · 滑稽特遣队：和「青的更多特性2」联动的羁绊，目前成员只有无限疯太阳能员工。效果还没想好。
 
-需要 Harmony。装不装「青的更多特性2」都能玩；装了会自动套上稀有度、标签和羁绊。</description>
+需要 Harmony。装不装「青的更多特性2」都能玩；装了会自动套上稀有度、标签和羁绊。
+
+致谢：青茗、trigger（青的更多特性2），pardeike（Harmony），Ludeon Studios（RimWorld），还有一起想梗的朋友们。</description>
 	<modDependencies>
 		<li>
 			<packageId>brrainz.harmony</packageId>

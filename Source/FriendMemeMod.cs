@@ -3,11 +3,7 @@ using Verse;
 
 namespace FriendMemeTraits;
 
-/// <summary>
-/// RimWorld 通过反射找到程序集里继承 <see cref="Mod"/> 的类并调用它的构造函数，
-/// 因此这个类必须 public、非 abstract，并保留 (ModContentPack) 构造函数。
-/// 类名 / 文件名换掉也可以，但不要改成和兼容程序集里的类重名。
-/// </summary>
+/// <summary>模组本体。RimWorld 会反射找继承 Mod 的类，所以得是 public，构造函数也不能删。</summary>
 public sealed class FriendMemeMod : Mod
 {
     public const string DisplayName = "朋友梗特性合集";

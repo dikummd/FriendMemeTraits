@@ -5,12 +5,8 @@ using Verse;
 namespace FriendMemeTraits.Features.SolarEmployee;
 
 /// <summary>
-/// 原版太阳能板：
-///   DesiredPowerOutput = Lerp(0, 满功率, map.skyManager.CurSkyGlow) * 无屋顶比例
-/// 当且仅当发生以下情况时，把输出抬到满功率 * 无屋顶比例：
-///   · 地图「天空亮度」≤ SkyManager.NightMaxCelGlow（0.1，即夜间最暗的一段）
-///   · 地图上存在带 FRIENDMEME_InfiniteSolarStaff 的已生成小人
-/// 屋顶遮挡比例照常生效，所以全屋顶的太阳能板仍然不发电。
+/// 原版太阳能板的输出 = 按天空亮度插值 × 没被屋顶盖住的比例。
+/// 天黑了（天空亮度 ≤ 0.1）且地图上有带特性的人时，改成满功率 × 同样的屋顶比例。
 /// </summary>
 [HarmonyPatch(typeof(CompPowerPlantSolar), "DesiredPowerOutput", MethodType.Getter)]
 internal static class Patch_CompPowerPlantSolar_DesiredPowerOutput
@@ -53,7 +49,7 @@ internal static class Patch_CompPowerPlantSolar_DesiredPowerOutput
         }
     }
 
-    /// <summary>与 CompPowerPlantSolar.RoofedPowerOutputFactor 相同的算法（它是 private）。</summary>
+    /// <summary>原版那个 private 的 RoofedPowerOutputFactor 是同样的算法。</summary>
     private static float RoofedPowerOutputFactor(ThingWithComps parent, Map map)
     {
         int total = 0;

@@ -1,12 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-	只在 Qing.More.Traits2 激活时加载。使用主模组（QING_Traits.TraitPool）的公开 Def 类：
-	  · QING_TraitTagDef  → 标签会自动生成虚拟池 QING_Pool_Tag:<defName>
-	  · QING_PoolDef      → 按前缀 FRIENDMEME_ 筛选本模组的特性
-
-	注意：这两个 Qing 专属 Def 的文案直接写在 label / description 里（中文）。
-	RimWorld 每种语言只读取模组的一个 Languages/<语言> 目录，条件目录不适合再拆一套
-	DefInjected，所以没有单独做英文翻译；需要的话直接把 label 写成双语即可。
+	装了青2才会加载。这里用的是青2的 QING_TraitTagDef / QING_PoolDef。
+	标签会自动生成虚拟池 QING_Pool_Tag:FRIENDMEME_TraitTag_Meme；
+	下面的池按 FRIENDMEME_ 前缀收特性。
 -->
 <Defs>
 	<!-- 自定义特性标签：标签池自动为 QING_Pool_Tag:FRIENDMEME_TraitTag_Meme -->

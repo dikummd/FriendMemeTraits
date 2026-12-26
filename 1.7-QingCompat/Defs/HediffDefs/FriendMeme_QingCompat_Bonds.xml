@@ -1,23 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-	滑稽特遣队 —— 「青的更多特性2」的羁绊（TraitBond）定义
-	────────────────────────────────────────────────────────────────
-	· 只在 Qing.More.Traits2 激活时加载（位于 1.7-QingCompat 条件目录）。
-	· 由伴侣特性上的 QING_Traits.TraitHediffExtension 指定 hediffDef 后，
-	  主模组会在获得/移除「无限疯太阳能员工」时自动同步这个 Hediff。
-	· 目前只有 1 个成员特性、1 个阶段，且没有任何属性/能力效果 —— 效果先不写。
-
-	以后加羁绊效果：
-	  1) 成员：往下面 comps → bondTraits 里继续追加特性 defName（MultiTrait 模式按「不同特性种类数」计）。
-	  2) 等级：在 comps → stages 增加 minTraitCount / severity，
-	     同时在 HediffDef 的 stages 里加相同 minSeverity 的 <li>，写 statOffsets / 触发等效果。
-	  3) 需要提示时，把 comps → showMessage 改回 true 并给阶段写 message / messageKey。
+	滑稽特遣队（青2的羁绊）
+	只在装了「青的更多特性2」时加载。目前成员只有「无限疯太阳能员工」，
+	效果还没做，先占个位。
+	以后加成员：往 bondTraits 里继续加特性 defName。
+	加等级：comps 里的 stages 和下面 HediffDef 的 stages 要一起改。
 -->
 <Defs>
 	<HediffDef>
 		<defName>FRIENDMEME_Bond_ClownTaskForce</defName>
 		<label>滑稽特遣队</label>
-		<description>一支听起来就很滑稽的特遣队。\n\n&lt;color=#00FF00&gt;【羁绊】\n - 成员：无限疯太阳能员工\n - 效果：暂未实装&lt;/color&gt;</description>
+		<description>一群凑在一起就特别滑稽的家伙。\n\n&lt;color=#00FF00&gt;【羁绊】\n - 成员：无限疯太阳能员工&lt;/color&gt;</description>
 		<hediffClass>HediffWithComps</hediffClass>
 		<defaultLabelColor>(1.0, 0.78, 0.2)</defaultLabelColor>
 		<isBad>false</isBad>
@@ -32,7 +25,7 @@
 					<li>FRIENDMEME_InfiniteSolarStaff</li>
 				</bondTraits>
 				<stages>
-					<!-- 唯一的阶段：有 1 个成员特性就算集结；没有属性/技能效果 -->
+					<!-- 有 1 个成员就算集结。效果以后再加 -->
 					<li>
 						<minTraitCount>1</minTraitCount>
 						<severity>0</severity>

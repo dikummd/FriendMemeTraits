@@ -5,10 +5,8 @@ using Verse;
 namespace FriendMemeTraits.Features.SolarEmployee;
 
 /// <summary>
-/// 「无限疯太阳能员工」的公共判断逻辑。
-/// 太阳能板的 DesiredPowerOutput 每 tick 都会被读取；如果每 tick 都遍历全图小人会很浪费，
-/// 所以按 Map 缓存结果，30 tick（半秒）重新扫描一次。
-/// 「有带此特性的人」= 地图上已生成（spawned）、未死亡、带该特性的任意阵营小人。
+/// 地图上有没有带「无限疯太阳能员工」的活人。
+/// 太阳能板每 tick 都会读一次输出，不能每 tick 遍历全图，所以每张地图缓存 30 tick 再扫。
 /// </summary>
 internal static class SolarEmployeeUtility
 {

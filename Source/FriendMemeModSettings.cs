@@ -2,10 +2,7 @@ using Verse;
 
 namespace FriendMemeTraits;
 
-/// <summary>
-/// 本模组的 Mod 设置。新增设置项时在字段上写默认值，
-/// 并在 <see cref="ExposeData"/> 里用 Scribe_* 存取即可。
-/// </summary>
+/// <summary>Mod 设置，目前就一个详细日志开关。</summary>
 public sealed class FriendMemeModSettings : ModSettings
 {
     public bool verboseLogging;

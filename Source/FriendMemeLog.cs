@@ -3,10 +3,7 @@ using Verse;
 
 namespace FriendMemeTraits;
 
-/// <summary>
-/// 统一的日志出口。QingCompat 程序集也会调用这里（同一个 Mod 的两个 DLL）。
-/// 详细日志默认关闭，在 Mod 设置页的「启用详细日志」打开。
-/// </summary>
+/// <summary>日志都从这里走，QingCompat 那边也用。Debug 输出默认关着，在设置页里开。</summary>
 public static class FriendMemeLog
 {
     private const string Prefix = "[FriendMemeTraits] ";

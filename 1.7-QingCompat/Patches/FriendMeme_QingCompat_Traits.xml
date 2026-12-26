@@ -1,38 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-	仅在 Qing.More.Traits2 激活时，本目录才会被 LoadFolders.xml 加载。
-	给主目录 1.7/Defs 里的特性补挂 Qing 的 ModExtension。
-	PatchOperationAddModExtension：目标没有 modExtensions 时会自动创建，再把 value 里的 li 加进去。
-
-	新特性要接入 Qing：复制本 Operation，改 xpath 里的 defName 与里面的标签即可。
-	applyCommonality / applyMarketValue 设 false → 不覆盖我们自己的 commonality 与价格偏移。
+	装了青2才会加载。给特性补上青2那边的稀有度、标签和羁绊。
+	以后有新特性就照下面再抄一份，改 xpath 里的 defName。
 -->
 <Patch>
-	<Operation Class="PatchOperationAddModExtension">
-		<xpath>Defs/TraitDef[defName="FRIENDMEME_Template"]</xpath>
-		<value>
-			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
-				<rarity>N</rarity>
-				<applyCommonality>false</applyCommonality>
-				<applyMarketValue>false</applyMarketValue>
-			</li>
-			<li Class="QING_Traits.TraitPool.TraitPoolTagsExtension">
-				<tags>
-					<li>FRIENDMEME_TraitTag_Meme</li>
-				</tags>
-			</li>
-		</value>
-	</Operation>
-
 	<!-- 无限疯太阳能员工：R 档稀有度 + 「好友梗」标签 + 「滑稽特遣队」羁绊状态 -->
 	<Operation Class="PatchOperationAddModExtension">
 		<xpath>Defs/TraitDef[defName="FRIENDMEME_InfiniteSolarStaff"]</xpath>
 		<value>
 			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
 				<rarity>R</rarity>
-				<!-- 不写 applyCommonality / applyMarketValue = 采用 R 档默认值：
-				     commonality 0.2、价格偏移 +0.3。基础 TraitDef 里的 commonality 也写 0.2，
-				     所以没装 Qing 时自然生成权重一致。 -->
+				<!-- R 档默认 commonality 0.2、价格 +0.3；特性本体里也写了 0.2，没装青2时权重一样 -->
 			</li>
 			<li Class="QING_Traits.TraitPool.TraitPoolTagsExtension">
 				<tags>
@@ -40,7 +18,7 @@
 				</tags>
 			</li>
 			<li Class="QING_Traits.TraitHediffExtension">
-				<!-- 拥有该特性时，主模组会按这里的配置给它加上「滑稽特遣队」羁绊 Hediff -->
+				<!-- 有这特性就挂上「滑稽特遣队」羁绊 -->
 				<hediffApplications>
 					<li>
 						<hediffDef>FRIENDMEME_Bond_ClownTaskForce</hediffDef>

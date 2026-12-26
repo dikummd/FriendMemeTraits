@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThoughtDef>
+		<defName>FRIENDMEME_DaytimeDrowsiness</defName>
+		<workerClass>FriendMemeTraits.Features.SolarEmployee.ThoughtWorker_DaytimeDrowsiness</workerClass>
+		<stages>
+			<li>
+				<label>白天犯困</label>
+				<description>太阳一出来就睁不开眼，满脑子只剩太阳能板。</description>
+				<baseMoodEffect>-3</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

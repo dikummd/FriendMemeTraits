@@ -45,25 +45,13 @@ internal static class SolarEmployeeUtility
             return cache.HasSolarEmployee;
         }
 
-        TraitDef traitDef = solarEmployeeTrait;
-        if (traitDef == null)
-        {
-            traitDef = DefDatabase<TraitDef>.GetNamedSilentFail(TraitDefName);
-            solarEmployeeTrait = traitDef;
-        }
-
+        TraitDef traitDef = GetTraitDef();
         bool found = false;
         if (traitDef != null)
         {
             foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
             {
-                if (pawn == null || pawn.Dead)
-                {
-                    continue;
-                }
-
-                TraitSet traits = pawn.story?.traits;
-                if (traits != null && traits.GetTrait(traitDef) != null)
+                if (pawn != null && !pawn.Dead && HasTrait(pawn))
                 {
                     found = true;
                     break;
@@ -74,5 +62,36 @@ internal static class SolarEmployeeUtility
         cache.HasSolarEmployee = found;
         cache.NextRefreshTick = ticksGame + RefreshIntervalTicks;
         return found;
+    }
+
+    internal static TraitDef GetTraitDef()
+    {
+        TraitDef traitDef = solarEmployeeTrait;
+        if (traitDef == null)
+        {
+            traitDef = DefDatabase<TraitDef>.GetNamedSilentFail(TraitDefName);
+            solarEmployeeTrait = traitDef;
+        }
+        return traitDef;
+    }
+
+    internal static bool HasTrait(Pawn pawn)
+    {
+        TraitDef traitDef = GetTraitDef();
+        TraitSet traits = pawn?.story?.traits;
+        return traitDef != null && traits != null && traits.GetTrait(traitDef) != null;
+    }
+
+    /// <summary>天没黑（不考虑雨雪之类的天气，只看当前天空亮度）。</summary>
+    internal static bool IsDaytime(Pawn pawn)
+    {
+        Map map = pawn?.Map;
+        SkyManager sky = map?.skyManager;
+        return sky != null && sky.CurSkyGlow > SkyManager.NightMaxCelGlow;
+    }
+
+    internal static bool IsDaytimeDrowsy(Pawn pawn)
+    {
+        return pawn != null && HasTrait(pawn) && IsDaytime(pawn);
     }
 }

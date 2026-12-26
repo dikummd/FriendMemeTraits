@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Build FriendMemeTraits (main mod) and its optional Qing compatibility layer,
+    Build FriendMemeTraits and its Qing compatibility layer,
     then optionally deploy the runtime files to RimWorld's local Mods folder.
 
 .EXAMPLE
@@ -59,8 +59,8 @@ $dotnet = Find-DotnetSdk -ExplicitPath $DotnetPath
 $harmonyAssembliesDir = Join-Path $WorkshopRoot '2009463077\1.7\Assemblies'
 $qingTraitsAssembliesDir = Join-Path $WorkshopRoot '3660313939\1.7\Assemblies'
 
-# The main mod needs only RimWorld + Harmony.
-# The optional QingCompat project additionally needs QING_Traits.dll.
+# The base project needs RimWorld + Harmony.
+# The QingCompat project additionally needs QING_Traits.dll.
 $requiredFiles = @(
     (Join-Path $RimWorldDir 'Assembly-CSharp.dll'),
     (Join-Path $RimWorldDir 'UnityStubs.dll'),
@@ -80,7 +80,7 @@ Write-Host "dotnet SDK : $dotnet"
 Write-Host "RimWorld   : $RimWorldDir"
 Write-Host "QING_Traits: $qingTraitsAssembliesDir"
 Write-Host ''
-Write-Host '=== [1/2] main mod (no Qing reference) ==='
+Write-Host '=== [1/2] FriendMemeTraits ==='
 
 & $dotnet build $mainProject -c $Configuration --nologo `
     "-p:RimWorldDir=$RimWorldDir" `
@@ -90,7 +90,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host ''
-Write-Host '=== [2/2] optional Qing compatibility layer ==='
+Write-Host '=== [2/2] Qing compatibility layer ==='
 
 & $dotnet build $compatProject -c $Configuration --nologo `
     "-p:RimWorldDir=$RimWorldDir" `

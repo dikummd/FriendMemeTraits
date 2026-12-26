@@ -23,8 +23,8 @@
   </PropertyGroup>
 
   <!--
-    这个程序集引用 QING_Traits.dll，所以只能放在 1.7-QingCompat 条件目录里；
-    只有 Qing.More.Traits2 激活时，LoadFolders.xml 才会让游戏加载它。
+    Qing 联动部分：引用 QING_Traits.dll。本模组依赖 Qing.More.Traits2，
+    1.7-QingCompat 由 LoadFolders.xml 固定加载。
   -->
   <PropertyGroup>
     <RimWorldDir Condition="'$(RimWorldDir)' == ''">A:\steam\steamapps\common\RimWorld</RimWorldDir>

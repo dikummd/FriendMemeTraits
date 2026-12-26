@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-	装了青2才会加载。给特性补上青2那边的稀有度、标签和羁绊。
+	给特性补上青2那边的稀有度、标签和羁绊。
 	以后有新特性就照下面再抄一份，改 xpath 里的 defName。
 -->
 <Patch>
@@ -10,7 +10,7 @@
 		<value>
 			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
 				<rarity>R</rarity>
-				<!-- R 档默认 commonality 0.2、价格 +0.3；特性本体里也写了 0.2，没装青2时权重一样 -->
+				<!-- R 档：commonality 0.2、价格 +0.3（特性本体里的 commonality 也写的 0.2） -->
 			</li>
 			<li Class="QING_Traits.TraitPool.TraitPoolTagsExtension">
 				<tags>

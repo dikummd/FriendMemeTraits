@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
 	滑稽特遣队（青2的羁绊）
-	只在装了「青的更多特性2」时加载。目前成员只有「无限疯太阳能员工」，
+	目前成员只有「无限疯太阳能员工」，
 	效果还没做，先占个位。
 	以后加成员：往 bondTraits 里继续加特性 defName。
 	加等级：comps 里的 stages 和下面 HediffDef 的 stages 要一起改。

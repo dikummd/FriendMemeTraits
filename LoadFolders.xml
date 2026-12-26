@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-	1.7 是本体。装了「青的更多特性2」（Qing.More.Traits2）时，
-	额外把 1.7-QingCompat 也加载上，里面的稀有度、标签、羁绊补丁才会生效。
+	1.7 是本体，1.7-QingCompat 是青2的联动内容（稀有度、标签、羁绊）。
+	本模组是「青的更多特性2」的附属，两边的目录都要加载。
 -->
 <loadFolders>
 	<v1.7>
 		<li>/</li>
 		<li>1.7</li>
-		<li IfModActive="Qing.More.Traits2">1.7-QingCompat</li>
+		<li>1.7-QingCompat</li>
 	</v1.7>
 </loadFolders>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-	装了青2才会加载。这里用的是青2的 QING_TraitTagDef / QING_PoolDef。
+	青2的标签和特性池。这里用的是青2的 QING_TraitTagDef / QING_PoolDef。
 	标签会自动生成虚拟池 QING_Pool_Tag:FRIENDMEME_TraitTag_Meme；
 	下面的池按 FRIENDMEME_ 前缀收特性。
 -->

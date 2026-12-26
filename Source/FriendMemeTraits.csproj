@@ -23,8 +23,8 @@
   </PropertyGroup>
 
   <!--
-    独立主模组：只引用 RimWorld、UnityStubs、Harmony，绝不引用 QING_Traits.dll。
-    Qing 联动全部在 ..\Source.QingCompat 与 ..\1.7-QingCompat 里。
+    特性本体与发电补丁：只引用 RimWorld、UnityStubs、Harmony。
+    Qing 联动在 ..\Source.QingCompat 与 ..\1.7-QingCompat 里。
 
     正常使用 build.ps1 时这些路径会被自动覆盖；也可以直接：
       dotnet build Source\FriendMemeTraits.csproj -c Release -p:RimWorldDir=... -p:HarmonyAssembliesDir=...

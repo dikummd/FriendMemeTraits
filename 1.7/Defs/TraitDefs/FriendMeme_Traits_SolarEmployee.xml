@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	无限疯太阳能员工 —— 朋友梗合集的第一条正式特性（2026-12）
+	────────────────────────────────────────────────────────────────
+	能力：只要地图上有带此特性的已生成小人（不论阵营），
+	      太阳能板在夜间也按满功率发电（仍受屋顶遮挡）。
+	实现：Source/Features/SolarEmployee/
+	      · SolarEmployeeUtility       地图缓存 + 特性检测（30 tick 刷新）
+	      · Patch_CompPowerPlantSolar_DesiredPowerOutput
+	      对原版 CompPowerPlantSolar.DesiredPowerOutput 的 Harmony Postfix。
+	      不使用任何 Qing 类型 → 没装「青的更多特性2」也能生效。
+
+	在 Qing 激活时，1.7-QingCompat 的补丁会再为它补上：
+	  · TraitRarityExtension → R（稀有）
+	  · TraitPoolTagsExtension → FRIENDMEME_TraitTag_Meme（好友梗）
+	  · TraitHediffExtension → FRIENDMEME_Bond_ClownTaskForce（滑稽特遣队羁绊）
+-->
+<Defs>
+	<TraitDef>
+		<defName>FRIENDMEME_InfiniteSolarStaff</defName>
+		<!-- 自然生成的权重（0 可关掉自然生成）；R 档在 Qing 中的默认值也是 0.2 -->
+		<commonality>0.2</commonality>
+		<degreeDatas>
+			<li>
+				<label>无限疯太阳能员工</label>
+				<description>{PAWN_nameDef}曾加入过「无限疯太阳能板公司」。不知道为什么，只要有{PAWN_pronoun}在的地方，太阳能板在晚上也能发电。\n\n&lt;color=#00FF00&gt;【能力】\n - 只要地图上有带此特性的人，太阳能板在夜间也会按满功率（晴天正午水平）发电。\n - 仅夜间生效；仍受屋顶遮挡。&lt;/color&gt;</description>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+</Defs>

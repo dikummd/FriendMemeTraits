@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>朋友梗特性合集</name>
+	<author>哇呜人</author>
+	<packageId>wawuren.friendmemetraits</packageId>
+	<modVersion>0.2.0</modVersion>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<description>朋友之间的梗做成的人物特性合集（工作名，当前 0.2.0）。
+
+独立运行，不强制依赖「青的更多特性2」：
+· 没装青的更多特性2：本模组照常作为普通特性模组工作。
+· 装了青的更多特性2：会自动加载 1.7-QingCompat 条件目录，接入它的稀有度、标签池、TraitWorker 与事件总线。
+
+当前 0.2.0 已有第一条正式特性「无限疯太阳能员工」(FRIENDMEME_InfiniteSolarStaff)，
+以及羁绊「滑稽特遣队」(FRIENDMEME_Bond_ClownTaskForce，效果暂未实装)。
+另保留一个不会自然生成的占位特性「框架模板」(FRIENDMEME_Template) 用于测试。
+
+前置依赖：Harmony
+可选联动：青的更多特性2【Qing's.More.Traits 2】(Steam 创意工坊 3660313939)
+装了青的更多特性2时，建议把本模组排在它之后。</description>
+	<modDependencies>
+		<li>
+			<packageId>brrainz.harmony</packageId>
+			<displayName>Harmony</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+		</li>
+	</modDependencies>
+	<loadAfter>
+		<li>brrainz.harmony</li>
+		<li>Qing.More.Traits2</li>
+	</loadAfter>
+</ModMetaData>

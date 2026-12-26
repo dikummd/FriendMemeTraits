@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- EN: 框架模板 -->
+	<FRIENDMEME_Template.degreeDatas.0.label>framework template</FRIENDMEME_Template.degreeDatas.0.label>
+	<!-- EN: 这是一条用于验证「朋友梗特性合集」框架的占位特性，不会自然生成。\n\n持有期间，全局工作速度 +2%。 -->
+	<FRIENDMEME_Template.degreeDatas.0.description>This is a placeholder trait used to verify the framework of "Friend Meme Traits". It does not occur naturally.\n\nWhile present, global work speed is increased by 2%.</FRIENDMEME_Template.degreeDatas.0.description>
+</LanguageData>

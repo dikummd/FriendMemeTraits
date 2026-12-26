@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	只在 Qing.More.Traits2 激活时加载。使用主模组（QING_Traits.TraitPool）的公开 Def 类：
+	  · QING_TraitTagDef  → 标签会自动生成虚拟池 QING_Pool_Tag:<defName>
+	  · QING_PoolDef      → 按前缀 FRIENDMEME_ 筛选本模组的特性
+
+	注意：这两个 Qing 专属 Def 的文案直接写在 label / description 里（中文）。
+	RimWorld 每种语言只读取模组的一个 Languages/<语言> 目录，条件目录不适合再拆一套
+	DefInjected，所以没有单独做英文翻译；需要的话直接把 label 写成双语即可。
+-->
+<Defs>
+	<!-- 自定义特性标签：标签池自动为 QING_Pool_Tag:FRIENDMEME_TraitTag_Meme -->
+	<QING_Traits.TraitPool.QING_TraitTagDef>
+		<defName>FRIENDMEME_TraitTag_Meme</defName>
+		<label>好友梗</label>
+		<description>由「朋友梗特性合集」新增的特性。</description>
+		<colorHex>#5FB3A1</colorHex>
+		<displayPriority>200</displayPriority>
+	</QING_Traits.TraitPool.QING_TraitTagDef>
+
+	<!-- 本模组的前缀池：defName 以 FRIENDMEME_ 开头的特性 -->
+	<QING_Traits.TraitPool.QING_PoolDef>
+		<defName>FRIENDMEME_Pool_Meme</defName>
+		<label>朋友梗特性</label>
+		<description>defName 以 FRIENDMEME_ 开头的朋友梗特性。</description>
+		<allOf>
+			<li Class="QING_Traits.TraitPool.TraitPoolFilter_Prefix">
+				<prefixes>
+					<li>FRIENDMEME_</li>
+				</prefixes>
+			</li>
+		</allOf>
+	</QING_Traits.TraitPool.QING_PoolDef>
+</Defs>

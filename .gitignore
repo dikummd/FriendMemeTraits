@@ -1,0 +1,5 @@
+# Build intermediates (the compiled mod DLLs live in 1.7/Assemblies and 1.7-QingCompat/Assemblies)
+Source/bin/
+Source/obj/
+Source.QingCompat/bin/
+Source.QingCompat/obj/

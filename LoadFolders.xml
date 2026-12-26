@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	FriendMemeTraits —— 版本目录加载声明
+	────────────────────────────────────────────────────────────────
+	· "/"、1.7                ：独立主模组。只用原版 API，不引用任何 QING_Traits 类型。
+	· 1.7-QingCompat（条件）  ：只有检测到 Qing.More.Traits2 激活时才加载。
+	   里面放引用 QING_Traits.dll 的程序集、稀有度/标签/池定义和 XML 补丁。
+	   没装 Qing 的玩家不会加载这个目录，所以不会出现缺程序集或缺类型报错。
+
+	IfModActive 的匹配走 ModLister.AnyModActiveNoSuffix，大小写不敏感；
+	这里写主模组 About.xml 里的 packageId：Qing.More.Traits2。
+-->
+<loadFolders>
+	<v1.7>
+		<li>/</li>
+		<li>1.7</li>
+		<li IfModActive="Qing.More.Traits2">1.7-QingCompat</li>
+	</v1.7>
+</loadFolders>

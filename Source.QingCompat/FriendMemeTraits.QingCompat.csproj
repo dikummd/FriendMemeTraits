@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <AssemblyName>FriendMemeTraits.QingCompat</AssemblyName>
+    <RootNamespace>FriendMemeTraits.QingCompat</RootNamespace>
+    <Version>0.2.0</Version>
+    <AssemblyVersion>0.2.0.0</AssemblyVersion>
+    <FileVersion>0.2.0.0</FileVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>..\1.7-QingCompat\Assemblies\</OutputPath>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <GenerateRuntimeConfigurationFiles>false</GenerateRuntimeConfigurationFiles>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <!--
+    这个程序集引用 QING_Traits.dll，所以只能放在 1.7-QingCompat 条件目录里；
+    只有 Qing.More.Traits2 激活时，LoadFolders.xml 才会让游戏加载它。
+  -->
+  <PropertyGroup>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">A:\steam\steamapps\common\RimWorld</RimWorldDir>
+    <HarmonyAssembliesDir Condition="'$(HarmonyAssembliesDir)' == ''">A:\steam\steamapps\workshop\content\294100\2009463077\1.7\Assemblies</HarmonyAssembliesDir>
+    <QingTraitsAssembliesDir Condition="'$(QingTraitsAssembliesDir)' == ''">A:\steam\steamapps\workshop\content\294100\3660313939\1.7\Assemblies</QingTraitsAssembliesDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldDir)\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldDir)\UnityStubs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(HarmonyAssembliesDir)\0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="QING_Traits">
+      <HintPath>$(QingTraitsAssembliesDir)\QING_Traits.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- 同模组主程序集：复用 FriendMemeLog 与「启用详细日志」设置；输出不复制过来 -->
+  <ItemGroup>
+    <ProjectReference Include="..\Source\FriendMemeTraits.csproj">
+      <Private>false</Private>
+    </ProjectReference>
+  </ItemGroup>
+
+</Project>

@@ -6,8 +6,7 @@ namespace FriendMemeTraits.Features.OnCall;
 internal static class OnCallUtility
 {
     internal const string TraitDefName = "FRIENDMEME_OnCall";
-    internal const int DraftDelayTicks = 240;
-    internal const float DraftCancelChance = 0.05f;
+    internal const float FlakeChance = 0.2f;
 
     private static TraitDef traitDef;
 

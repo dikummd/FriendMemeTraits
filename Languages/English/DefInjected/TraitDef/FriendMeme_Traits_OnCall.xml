@@ -2,6 +2,6 @@
 <LanguageData>
 	<!-- EN: 随叫随到 -->
 	<FRIENDMEME_OnCall.degreeDatas.0.label>At Your Beck and Call</FRIENDMEME_OnCall.degreeDatas.0.label>
-	<!-- EN: 约{PAWN_nameDef}去做点什么的时候，{PAWN_pronoun}总是说「随叫随到，马上，8点来」，然后就不见踪影。\n\n【效果】\n - 被征召后要愣 4 秒才听指挥。\n - 每次被征召，有 5% 的概率直接取消征召。 -->
-	<FRIENDMEME_OnCall.degreeDatas.0.description>Whenever you ask {PAWN_nameDef} to do something, {PAWN_pronoun} always says "Sure, right away, I'll be there at eight" - and then vanishes.\n\n&lt;color=#00FF00&gt;[Effect]\n - After being drafted, {PAWN_pronoun} takes 4 seconds to snap out of it before following orders.\n - Each time {PAWN_pronoun} is drafted, there is a 5% chance the draft is simply cancelled.&lt;/color&gt;</FRIENDMEME_OnCall.degreeDatas.0.description>
+	<!-- EN: 约{PAWN_nameDef}去做点什么的时候，{PAWN_pronoun}总是说「随叫随到，马上，8点来」，然后就不见踪影。\n\n【效果】\n - 玩家手动安排{PAWN_pronoun}去做事时，有 20% 的概率只回一句「马上到」，然后不接这活。\n - 救援、治疗、救火之类的急事不会鸽。 -->
+	<FRIENDMEME_OnCall.degreeDatas.0.description>Whenever you ask {PAWN_nameDef} to do something, {PAWN_pronoun} always says "Sure, right away, I'll be there at eight" - and then vanishes.\n\n&lt;color=#00FF00&gt;[Effect]\n - When you manually order {PAWN_nameDef} to do something, there is a 20% chance {PAWN_pronoun} just says "on my way" and doesn't take the job.\n - Urgent jobs like rescue, medical care and firefighting are unaffected.&lt;/color&gt;</FRIENDMEME_OnCall.degreeDatas.0.description>
 </LanguageData>

@@ -1,9 +1,13 @@
 # 朋友梗特性合集
 
-《青的更多特性2》的附属特性包。把朋友之间的梗做成环世界（RimWorld）特性，
-目前收录三个特性、一个主动技能、一个联动羁绊。随缘更新，支持 1.7。
+> **这是一个附属模组**，专门给《青的更多特性2》做特性包。
+> 单独装上没有意义——本模组的稀有度、标签、羁绊全部托管在《青的更多特性2》里，
+> 必须先装并启用它（还有它的依赖 Harmony）才能正常游玩。
 
-需要 Harmony 和《青的更多特性2》。
+把朋友之间的梗做成环世界（RimWorld）特性，目前收录三个特性、一个主动技能、一个附属羁绊。
+随缘更新，支持 1.7。
+
+**必需依赖**：Harmony · 青的更多特性2
 
 ## 特性
 
@@ -43,10 +47,10 @@
 - **翻车收尾**：大灭期间被打倒，10 格内其他己方殖民者获得 +4 心情「AHAHAHAHA」，持续 1 天；
   自己被救醒后获得 -6 心情「社死」，持续 2 天。
 
-## 联动：青的更多特性2
+## 附属内容：青的更多特性2
 
 - **稀有度 / 标签**：三个特性分别由青的 R / B / R 档稀有度接管，都挂在「好友梗」标签池下。
-- **滑稽特遣队**：青的羁绊，目前成员是上面三个特性。效果还在挖坑。
+- **滑稽特遣队**：青的附属羁绊，目前成员是上面三个特性。效果还在挖坑。
 
 ## 安装
 
@@ -77,18 +81,18 @@ powershell -ExecutionPolicy Bypass -File .\build.ps1 -Deploy
 产物：
 
 - `1.7/Assemblies/FriendMemeTraits.dll` —— 主程序集（特性逻辑、补丁）
-- `1.7-QingCompat/Assemblies/FriendMemeTraits.QingCompat.dll` —— 青2 联动程序集
+- `1.7-QingCompat/Assemblies/FriendMemeTraits.QingCompat.dll` —— 青2 附属程序集
 
 ## 目录结构
 
 ```
 FriendMemeTraits/
 ├─ 1.7/                    本体：Defs（特性、状态、心情、技能）、装配件、纹理
-├─ 1.7-QingCompat/         青2 联动：稀有度/标签/羁绊补丁、联动程序集
+├─ 1.7-QingCompat/         青2 附属内容：稀有度/标签/羁绊补丁、附属程序集
 ├─ About/                  Mod 元数据与图标
 ├─ Languages/English/      英文翻译（DefInjected）
 ├─ Source/                 主程序集源码（C#）
-├─ Source.QingCompat/      联动程序集源码（C#）
+├─ Source.QingCompat/      附属程序集源码（C#）
 ├─ Textures/FriendMeme/    技能图标
 ├─ build.ps1               构建 / 部署脚本
 └─ LoadFolders.xml         版本目录声明

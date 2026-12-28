@@ -130,8 +130,14 @@ if ($Deploy) {
         Remove-Item -LiteralPath $resolved -Recurse -Force
     }
 
+    # 部署清单在 Deploy/files.txt（一行一项，相对仓库根目录）；改清单比改脚本方便。
     New-Item -ItemType Directory -Path $destination -Force | Out-Null
-    foreach ($item in @('About', 'Textures', '1.7', '1.7-QingCompat', 'Languages', 'README.md', 'LoadFolders.xml')) {
+    $deployList = @('About', 'Textures', '1.7', '1.7-QingCompat', 'Languages', 'README.md', 'CHANGELOG.md', 'LICENSE', 'LoadFolders.xml')
+    $deployListFile = Join-Path $modRoot 'Deploy\files.txt'
+    if (Test-Path -LiteralPath $deployListFile) {
+        $deployList = Get-Content -LiteralPath $deployListFile | Where-Object { $_.Trim() -and -not $_.Trim().StartsWith('#') } | ForEach-Object { $_.Trim() }
+    }
+    foreach ($item in $deployList) {
         $source = Join-Path $modRoot $item
         if (Test-Path -LiteralPath $source) {
             Copy-Item -LiteralPath $source -Destination $destination -Recurse -Force

@@ -1,5 +1,15 @@
-# Build intermediates (the compiled mod DLLs live in 1.7/Assemblies and 1.7-QingCompat/Assemblies)
+# Build intermediates
 Source/bin/
 Source/obj/
 Source.QingCompat/bin/
 Source.QingCompat/obj/
+
+# 编译产物会部署到 1.7/Assemblies 与 1.7-QingCompat/Assemblies，这里不忽略
+
+# IDE / 系统
+.vs/
+.idea/
+*.user
+*.suo
+Thumbs.db
+desktop.ini

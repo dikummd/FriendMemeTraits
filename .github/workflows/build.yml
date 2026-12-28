@@ -1,0 +1,30 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      # build.ps1 需要 RimWorld 本体与两个依赖模组才能编译；拿不到时跳过，不做假红。
+      - name: Check build prerequisites
+        id: prereq
+        shell: pwsh
+        run: |
+          $ok = (Test-Path 'A:\steam\steamapps\common\RimWorld\Assembly-CSharp.dll')
+          "ok=$($ok.ToString().ToLower())" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      - name: Build
+        if: steps.prereq.outputs.ok == 'true'
+        shell: pwsh
+        run: .\build.ps1

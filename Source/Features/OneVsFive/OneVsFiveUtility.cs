@@ -6,7 +6,7 @@ namespace FriendMemeTraits.Features.OneVsFive;
 
 /// <summary>
 /// 「看我剑魔一打五」的公共工具：找敌人、挂状态、给敌人上「被嘲讽」，以及翻车后的笑声和社死。
-/// 「大灭」状态和「被嘲讽」的 15 秒（900 tick）持续时间交给 HediffDef 里的 HediffComp_Disappears。
+/// 「大灭」状态和「被嘲讽」的 2 小时（5000 tick）持续时间交给 HediffDef 里的 HediffComp_Disappears。
 /// </summary>
 internal static class OneVsFiveUtility
 {
@@ -37,25 +37,6 @@ internal static class OneVsFiveUtility
 
     private static ThoughtDef SocialDeathThoughtDef =>
         socialDeathThoughtDef ?? (socialDeathThoughtDef = DefDatabase<ThoughtDef>.GetNamedSilentFail(SocialDeathThoughtDefName));
-
-    /// <summary>8 格内有没有能被嘲讽的活敌人；没有的话按钮就置灰。</summary>
-    internal static bool HasTauntableEnemy(Pawn caster)
-    {
-        if (caster == null || !caster.Spawned)
-        {
-            return false;
-        }
-
-        IReadOnlyList<Pawn> pawns = caster.Map.mapPawns.AllPawnsSpawned;
-        for (int i = 0; i < pawns.Count; i++)
-        {
-            if (IsTauntableEnemy(caster, pawns[i]))
-            {
-                return true;
-            }
-        }
-        return false;
-    }
 
     /// <summary>敌人必须是活的、没倒下的，并且和施放者在同一张地图上。</summary>
     private static bool IsTauntableEnemy(Pawn caster, Pawn other)

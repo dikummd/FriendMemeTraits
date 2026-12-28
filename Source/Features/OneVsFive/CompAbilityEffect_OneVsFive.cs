@@ -4,28 +4,12 @@ using Verse;
 namespace FriendMemeTraits.Features.OneVsFive;
 
 /// <summary>
-/// 主动技能效果：把 8 格内的敌人全部嘲讽到自己身上，并给自己挂上 15 秒的「大灭」。
-/// 没有敌人时按钮置灰，防止空放浪费冷却。
+/// 主动技能效果：把 8 格内的敌人全部嘲讽到自己身上，并给自己挂上 2 小时的「大灭」。
+/// 附近没有敌人也能使用，只会给自己上状态。
 /// </summary>
 public sealed class CompAbilityEffect_OneVsFive : CompAbilityEffect
 {
     private Pawn Caster => parent?.pawn;
-
-    /// <summary>没有可嘲讽的敌人就不能发技能。</summary>
-    public override bool CanCast => OneVsFiveUtility.HasTauntableEnemy(Caster);
-
-    /// <summary>给按钮一个中文的置灰原因。</summary>
-    public override bool GizmoDisabled(out string reason)
-    {
-        if (!OneVsFiveUtility.HasTauntableEnemy(Caster))
-        {
-            reason = "8 格内没有可以嘲讽的敌人。";
-            return true;
-        }
-
-        reason = null;
-        return false;
-    }
 
     /// <summary>目标永远是施放者自己；战斗中流着血也能用，不能被原版“目标有伤”规则挡住。</summary>
     public override bool CanApplyOn(LocalTargetInfo target, LocalTargetInfo dest)
@@ -43,7 +27,7 @@ public sealed class CompAbilityEffect_OneVsFive : CompAbilityEffect
     public override void Apply(LocalTargetInfo target, LocalTargetInfo dest)
     {
         Pawn caster = Caster;
-        if (caster == null || !caster.Spawned || !OneVsFiveUtility.HasTauntableEnemy(caster))
+        if (caster == null || !caster.Spawned)
         {
             return;
         }

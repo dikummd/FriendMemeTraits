@@ -2,7 +2,7 @@
 <Defs>
 	<!--
 		「大灭」：主动技能持续期间挂在施放者身上的状态。
-		15 秒（900 tick）后由 HediffComp_Disappears 自动消失；被打倒时由 Hediff_OneVsFiveState 收尾。
+		2 小时（5000 tick）后由 HediffComp_Disappears 自动消失；被打倒时由 Hediff_OneVsFiveState 收尾。
 	-->
 	<HediffDef>
 		<defName>FRIENDMEME_Hediff_OneVsFiveState</defName>
@@ -16,16 +16,13 @@
 		<initialSeverity>1</initialSeverity>
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
-				<disappearsAfterTicks>900</disappearsAfterTicks>
+				<disappearsAfterTicks>5000</disappearsAfterTicks>
 				<showRemainingTime>true</showRemainingTime>
 			</li>
 		</comps>
 		<stages>
 			<li>
 				<minSeverity>0</minSeverity>
-				<statOffsets>
-					<MeleeHitChance>4</MeleeHitChance>
-				</statOffsets>
 				<statFactors>
 					<MeleeDamageFactor>1.4</MeleeDamageFactor>
 					<IncomingDamageFactor>0.7</IncomingDamageFactor>
@@ -36,7 +33,7 @@
 
 	<!--
 		「被嘲讽」：挂在被点名的敌人身上，用 HediffWithTarget.target 记住要打谁。
-		和施放者的「大灭」同时到期（同样是 900 tick）。
+		和施放者的「大灭」同时到期（同样是 2 小时 / 5000 tick）。
 	-->
 	<HediffDef>
 		<defName>FRIENDMEME_Hediff_Taunted</defName>
@@ -50,7 +47,7 @@
 		<initialSeverity>1</initialSeverity>
 		<comps>
 			<li Class="HediffCompProperties_Disappears">
-				<disappearsAfterTicks>900</disappearsAfterTicks>
+				<disappearsAfterTicks>5000</disappearsAfterTicks>
 				<showRemainingTime>false</showRemainingTime>
 			</li>
 		</comps>

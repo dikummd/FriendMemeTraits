@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- EN: 大灭 -->
+	<FRIENDMEME_Hediff_OneVsFiveState.label>World Ender</FRIENDMEME_Hediff_OneVsFiveState.label>
+	<!-- EN: “看我剑魔一打五！” -->
+	<FRIENDMEME_Hediff_OneVsFiveState.description>"Watch my Aatrox 1v5!"</FRIENDMEME_Hediff_OneVsFiveState.description>
+
+	<!-- EN: 被嘲讽 -->
+	<FRIENDMEME_Hediff_Taunted.label>Taunted</FRIENDMEME_Hediff_Taunted.label>
+	<!-- EN: 被点名了，满脑子只想先砍他。 -->
+	<FRIENDMEME_Hediff_Taunted.description>Called out. All I can think about is cutting that guy down first.</FRIENDMEME_Hediff_Taunted.description>
+</LanguageData>

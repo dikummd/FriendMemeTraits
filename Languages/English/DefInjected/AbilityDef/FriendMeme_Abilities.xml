@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<!-- EN: 看我剑魔一打五 -->
+	<FRIENDMEME_Ability_OneVsFive.label>Watch My Aatrox 1v5</FRIENDMEME_Ability_OneVsFive.label>
+	<!-- EN: 大喊一声「看我剑魔一打五！」，嘲讽 8 格内所有敌人优先攻击自己，持续 15 秒。\n\n期间近战伤害 ×1.4，受到的伤害 ×0.7，近战命中率 +4 个百分点。\n\n要是在这段时间里被打倒，周围的队友会获得「AHAHAHAHA」，而自己会获得「社死」。需要 8 格内至少有一个敌人才能使用。 -->
+	<FRIENDMEME_Ability_OneVsFive.description>Shout "Watch my Aatrox 1v5!" and taunt all enemies within 8 tiles to attack you for 15 seconds.\n\nWhile active: melee damage ×1.4, damage taken ×0.7, melee hit chance +4 percentage points.\n\nIf you are downed during this time, nearby allies gain "AHAHAHAHA" and you get "Social Death". Requires at least one enemy within 8 tiles to use.</FRIENDMEME_Ability_OneVsFive.description>
+</LanguageData>

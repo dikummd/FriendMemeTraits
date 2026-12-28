@@ -7,7 +7,8 @@ namespace FriendMemeTraits;
 
 /// <summary>
 /// 主程序集启动入口：给这里所有带 [HarmonyPatch] 的类打补丁。
-/// 目前只有太阳能板夜间发电那个。Qing 专用的补丁放在 QingCompat 程序集。
+/// 太阳能板、随叫随到、看我剑魔一打五等主程序集里的补丁都靠这里打上。
+/// Qing 专用的补丁放在 QingCompat 程序集。
 /// </summary>
 [StaticConstructorOnStartup]
 internal static class FriendMemeBootstrap

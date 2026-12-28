@@ -131,7 +131,7 @@ if ($Deploy) {
     }
 
     New-Item -ItemType Directory -Path $destination -Force | Out-Null
-    foreach ($item in @('About', '1.7', '1.7-QingCompat', 'Languages', 'README.md', 'LoadFolders.xml')) {
+    foreach ($item in @('About', 'Textures', '1.7', '1.7-QingCompat', 'Languages', 'README.md', 'LoadFolders.xml')) {
         $source = Join-Path $modRoot $item
         if (Test-Path -LiteralPath $source) {
             Copy-Item -LiteralPath $source -Destination $destination -Recurse -Force

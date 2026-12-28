@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- 围观队友：看到「剑魔一打五」翻车后幸灾乐祸。 -->
+	<ThoughtDef>
+		<defName>FRIENDMEME_AHAHAHAHA</defName>
+		<durationDays>1</durationDays>
+		<stackLimit>1</stackLimit>
+		<showBubble>true</showBubble>
+		<stages>
+			<li>
+				<label>AHAHAHAHA</label>
+				<description>看他表演剑魔一打五，结果又躺了。哈哈哈哈哈。</description>
+				<baseMoodEffect>4</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+
+	<!-- 翻车本人：嘴硬完光速白给，脸上挂不住。 -->
+	<ThoughtDef>
+		<defName>FRIENDMEME_SocialDeath</defName>
+		<durationDays>2</durationDays>
+		<stackLimit>1</stackLimit>
+		<stages>
+			<li>
+				<label>社死</label>
+				<description>在大家面前大喊「看我剑魔一打五」，然后就被抬走了。</description>
+				<baseMoodEffect>-6</baseMoodEffect>
+			</li>
+		</stages>
+	</ThoughtDef>
+</Defs>

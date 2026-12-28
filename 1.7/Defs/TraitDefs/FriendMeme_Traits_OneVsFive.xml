@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	看我剑魔一打五
+	笑点：放话要一打五，开大之后很快就会被打倒，周围人笑成一片。
+	主动技能在 1.7/Defs/AbilityDefs/FriendMeme_Abilities.xml；
+	状态、被嘲讽和心情分别在同目录的 HediffDefs、ThoughtDefs 里。
+-->
+<Defs>
+	<TraitDef>
+		<defName>FRIENDMEME_OneVsFive</defName>
+		<commonality>0.2</commonality>
+		<degreeDatas>
+			<li>
+				<label>看我剑魔一打五</label>
+				<description>“你能再表演一下那个吗？”\n“还要来吗？”\n“对，就那个，快点！”\n“看我剑魔一打五！”\n\n&lt;color=#00FF00&gt;【主动】&lt;/color&gt; 大喊一声，嘲讽 8 格内所有敌人攻击自己，持续 15 秒。\n - 期间近战伤害 ×1.4，受到的伤害 ×0.7，近战命中率 +4 个百分点（冷却 3 天）。\n&lt;color=#00FF00&gt;【效果】&lt;/color&gt; 在这个状态下被打倒时：\n - 10 格内其他己方殖民者获得 +4 心情「AHAHAHAHA」，持续 1 天。\n - 自己被救醒后获得 -6 心情「社死」，持续 2 天。</description>
+				<abilities>
+					<li>FRIENDMEME_Ability_OneVsFive</li>
+				</abilities>
+			</li>
+		</degreeDatas>
+	</TraitDef>
+</Defs>

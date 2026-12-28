@@ -57,6 +57,12 @@
 			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
 				<rarity>R</rarity>
 			</li>
+			<li Class="QING_Traits.TraitAbilityExtension">
+				<!-- 用青2的特性能力扩展发放主动技能；角色编辑器、读档和常规途径都由青的组件统一补/收 -->
+				<abilities>
+					<li>FRIENDMEME_Ability_OneVsFive</li>
+				</abilities>
+			</li>
 			<li Class="QING_Traits.TraitPool.TraitPoolTagsExtension">
 				<tags>
 					<li>FRIENDMEME_TraitTag_Meme</li>

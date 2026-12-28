@@ -2,7 +2,8 @@
 <Defs>
 	<!--
 		看我剑魔一打五的主动技能。
-		按钮由 TraitDegreeData.abilities 自动发给带这个特性的人，特性被移除时也会一起拿掉。
+		由 1.7-QingCompat 里 Qing 的 TraitAbilityExtension 发给带这个特性的人（角色编辑器、读档都会补）。
+		注意：不要再写进 TraitDegreeData.abilities，原版只在 GainTrait 时发，角色编辑器会漏技能。
 		实际效果在 Source/Features/OneVsFive/CompAbilityEffect_OneVsFive.cs。
 	-->
 	<AbilityDef>

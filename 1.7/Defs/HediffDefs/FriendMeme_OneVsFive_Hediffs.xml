@@ -32,6 +32,26 @@
 	</HediffDef>
 
 	<!--
+		「社死待结算」：大灭期间被打倒后挂上的隐藏标记。
+		等角色重新站起来才发 -6 心情「社死」2 天，然后自动移除；健康面板不显示。
+	-->
+	<HediffDef>
+		<defName>FRIENDMEME_Hediff_OneVsFivePendingShame</defName>
+		<label>社死预定</label>
+		<description>刚刚大喊「看我剑魔一打五」就被打倒了，等醒来就该社死了。</description>
+		<hediffClass>FriendMemeTraits.Features.OneVsFive.Hediff_OneVsFivePendingShame</hediffClass>
+		<isBad>true</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!--
 		「被嘲讽」：挂在被点名的敌人身上，用 HediffWithTarget.target 记住要打谁。
 		和施放者的「大灭」同时到期（同样是 2 小时 / 5000 tick）。
 	-->

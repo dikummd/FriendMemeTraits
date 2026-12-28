@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<!-- EN: 无限疯太阳能员工 -->
 	<FRIENDMEME_InfiniteSolarStaff.degreeDatas.0.label>Infinite-Mad Solar Employee</FRIENDMEME_InfiniteSolarStaff.degreeDatas.0.label>
-	<!-- EN: 以前在「无限疯太阳能板公司」上过班。不知道为什么，只要{PAWN_pronoun}在场，太阳能板到了晚上也能发电。\n\n【能力】\n - 地图上有带此特性的人时，太阳能板夜里也能满功率发电。\n - 屋顶盖住的太阳能板照样不发电。 -->
-	<FRIENDMEME_InfiniteSolarStaff.degreeDatas.0.description>{PAWN_nameDef} used to work at the Infinite-Mad Solar Panel Company. For reasons nobody can explain, solar panels generate power at night whenever {PAWN_pronoun} is around.\n\n&lt;color=#00FF00&gt;[Ability]\n - While anyone with this trait is on the map, solar panels generate at full power at night.\n - Roofed solar panels are still blocked.&lt;/color&gt;</FRIENDMEME_InfiniteSolarStaff.degreeDatas.0.description>
+	<!-- EN: 以前在「无限疯太阳能板公司」上班，那家公司号称“太阳不下班，我们不下班”。{PAWN_pronoun}至今没搞懂晚上是怎么发出来的电，但只要{PAWN_pronoun}在场，太阳能板到了夜里也照样满功率运转——代价是白天一晒太阳就困得睁不开眼，人也变得有点满嘴跑火车。\n\n【效果】\n - 地图上有带此特性的人时，夜里的太阳能板也能满功率发电；被屋顶盖住的部分照样不发电。\n - 白天（天不黑时）工作速度 -20%、研究速度 -15%，并获得 -3 心情「白天犯困」。\n - 社交影响力 -20%、谈判能力 -15%、贸易价格改善 -8%：到处推销太阳能板把人缘和嘴皮子都磨没了。 -->
+	<FRIENDMEME_InfiniteSolarStaff.degreeDatas.0.description>{PAWN_nameDef} used to work at the Infinite-Mad Solar Panel Company, whose motto was "The sun never clocks out, and neither do we." To this day {PAWN_pronoun} has no idea how the night-time power was generated, but whenever {PAWN_pronoun} is around, solar panels run at full power even after dark. The price is that daylight puts {PAWN_pronoun} straight to sleep, and {PAWN_pronoun} has picked up a habit of talking a bit too much.\n\n&lt;color=#00FF00&gt;[Effect]\n - While anyone with this trait is on the map, solar panels generate power at full output at night; roofed panels are still blocked.\n - During daylight: work speed -20%, research speed -15%, and a -3 mood "Drowsy in daylight".\n - Social impact -20%, negotiation ability -15%, trade price improvement -8%: years of peddling solar panels wore down both reputation and silver tongue.&lt;/color&gt;</FRIENDMEME_InfiniteSolarStaff.degreeDatas.0.description>
 </LanguageData>

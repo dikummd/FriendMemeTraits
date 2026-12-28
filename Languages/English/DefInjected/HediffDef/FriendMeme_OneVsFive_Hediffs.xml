@@ -5,6 +5,11 @@
 	<!-- EN: “看我剑魔一打五！” -->
 	<FRIENDMEME_Hediff_OneVsFiveState.description>"Watch my Aatrox 1v5!"</FRIENDMEME_Hediff_OneVsFiveState.description>
 
+	<!-- EN: 社死预定 -->
+	<FRIENDMEME_Hediff_OneVsFivePendingShame.label>Social Death Pending</FRIENDMEME_Hediff_OneVsFivePendingShame.label>
+	<!-- EN: 刚刚大喊「看我剑魔一打五」就被打倒了，等醒来就该社死了。 -->
+	<FRIENDMEME_Hediff_OneVsFivePendingShame.description>Shouted "Watch my Aatrox 1v5!" and immediately got downed. Social death awaits upon waking.</FRIENDMEME_Hediff_OneVsFivePendingShame.description>
+
 	<!-- EN: 被嘲讽 -->
 	<FRIENDMEME_Hediff_Taunted.label>Taunted</FRIENDMEME_Hediff_Taunted.label>
 	<!-- EN: 被点名了，满脑子只想先砍他。 -->

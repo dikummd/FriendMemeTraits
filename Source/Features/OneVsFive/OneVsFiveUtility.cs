@@ -17,17 +17,22 @@ internal static class OneVsFiveUtility
     internal const float LaughRadius = 10f;
 
     private const string StateHediffDefName = "FRIENDMEME_Hediff_OneVsFiveState";
+    private const string PendingShameHediffDefName = "FRIENDMEME_Hediff_OneVsFivePendingShame";
     private const string TauntedHediffDefName = "FRIENDMEME_Hediff_Taunted";
     private const string LaughThoughtDefName = "FRIENDMEME_AHAHAHAHA";
     private const string SocialDeathThoughtDefName = "FRIENDMEME_SocialDeath";
 
     private static HediffDef stateHediffDef;
+    private static HediffDef pendingShameHediffDef;
     private static HediffDef tauntedHediffDef;
     private static ThoughtDef laughThoughtDef;
     private static ThoughtDef socialDeathThoughtDef;
 
     internal static HediffDef StateHediffDef =>
         stateHediffDef ?? (stateHediffDef = DefDatabase<HediffDef>.GetNamedSilentFail(StateHediffDefName));
+
+    private static HediffDef PendingShameHediffDef =>
+        pendingShameHediffDef ?? (pendingShameHediffDef = DefDatabase<HediffDef>.GetNamedSilentFail(PendingShameHediffDefName));
 
     internal static HediffDef TauntedHediffDef =>
         tauntedHediffDef ?? (tauntedHediffDef = DefDatabase<HediffDef>.GetNamedSilentFail(TauntedHediffDefName));
@@ -159,7 +164,7 @@ internal static class OneVsFiveUtility
 
     /// <summary>
     /// 「大灭」期间被打倒：周围队友看乐子 + 自己社死，并且把还没到期的「被嘲讽」收掉。
-    /// 负心情现在就挂上，被救醒后还在。
+    /// 自己的 -6 心情要等重新站起来才发；真正的发放由隐藏的待结算 Hediff 负责。
     /// </summary>
     internal static void HandleDowned(Pawn pawn)
     {
@@ -180,12 +185,12 @@ internal static class OneVsFiveUtility
                 for (int i = 0; i < pawns.Count; i++)
                 {
                     Pawn other = pawns[i];
-                    if (other == null || other == pawn || other.Dead || other.Faction != pawn.Faction)
+                    if (other == null || other == pawn || other.Dead
+                        || other.Faction != pawn.Faction || !other.IsColonist)
                     {
                         continue;
                     }
-                    if (!other.RaceProps.Humanlike
-                        || !other.Position.InHorDistOf(pawn.Position, LaughRadius))
+                    if (!other.Position.InHorDistOf(pawn.Position, LaughRadius))
                     {
                         continue;
                     }
@@ -204,10 +209,40 @@ internal static class OneVsFiveUtility
             }
         }
 
+    }
+
+    /// <summary>
+    /// 给翻车的施放者挂一个隐藏标记，等他不再倒地时再发「社死」。
+    /// 由 Hediff_OneVsFiveState.Tick 调用，避开倒地回调里正在遍历 Hediff 列表的时机。
+    /// </summary>
+    internal static void MarkPendingSocialDeath(Pawn pawn)
+    {
+        if (pawn?.health?.hediffSet == null)
+        {
+            return;
+        }
+
+        HediffDef pendingDef = PendingShameHediffDef;
+        if (pendingDef == null)
+        {
+            // Def 缺失时至少别把负心情也弄丢。
+            ApplySocialDeath(pawn);
+            return;
+        }
+
+        if (pawn.health.hediffSet.GetFirstHediffOfDef(pendingDef) == null)
+        {
+            pawn.health.AddHediff(HediffMaker.MakeHediff(pendingDef, pawn));
+        }
+    }
+
+    /// <summary>被救醒（或自己恢复站立）后真正挂上 -6 心情「社死」2 天。</summary>
+    internal static void ApplySocialDeath(Pawn pawn)
+    {
         ThoughtDef shameDef = SocialDeathThoughtDef;
         if (shameDef != null)
         {
-            pawn.needs?.mood?.thoughts?.memories.TryGainMemory(shameDef);
+            pawn?.needs?.mood?.thoughts?.memories?.TryGainMemory(shameDef);
         }
     }
 

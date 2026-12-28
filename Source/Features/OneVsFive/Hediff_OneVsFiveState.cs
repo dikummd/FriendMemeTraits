@@ -8,6 +8,8 @@ namespace FriendMemeTraits.Features.OneVsFive;
 /// </summary>
 public sealed class Hediff_OneVsFiveState : HediffWithComps
 {
+    private bool pendingSocialDeath;
+
     public override void Notify_Downed()
     {
         base.Notify_Downed();
@@ -15,7 +17,27 @@ public sealed class Hediff_OneVsFiveState : HediffWithComps
         // 只有「大灭」还挂着的倒地才算一发五翻车，发糖、挂社死、清掉敌人身上的嘲讽。
         OneVsFiveUtility.HandleDowned(pawn);
 
-        // 不能在这里直接把 Hediff 从列表删掉（外面正在遍历它），把严重度归零，下一 tick 会自动移除。
+        // 这里正在 Pawn_HealthTracker 的 Hediff 遍历里，不能立刻增删 Hediff。
+        // 先记下，等下一 tick 换成隐藏的「社死待结算」Hediff，再把大灭退场。
+        pendingSocialDeath = true;
+    }
+
+    public override void Tick()
+    {
+        base.Tick();
+
+        if (!pendingSocialDeath)
+        {
+            return;
+        }
+
+        pendingSocialDeath = false;
+        if (pawn != null && !pawn.Dead)
+        {
+            OneVsFiveUtility.MarkPendingSocialDeath(pawn);
+        }
+
+        // 不在 Notify_Downed 的遍历里直接删 Hediff：把严重度归零，HealthTick 结束后会自动移除。
         Severity = 0f;
     }
 }

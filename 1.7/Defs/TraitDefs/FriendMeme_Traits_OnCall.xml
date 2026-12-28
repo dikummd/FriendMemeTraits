@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!--
 	随叫随到
 	约他做事总说「随叫随到，马上，8点来」，然后不见踪影。
@@ -13,7 +13,7 @@
 		<degreeDatas>
 			<li>
 				<label>随叫随到</label>
-				<description>约{PAWN_nameDef}去做点什么的时候，{PAWN_pronoun}总是说「随叫随到，马上，8点来」，然后就不见踪影。\n\n&lt;color=#00FF00&gt;【效果】\n - 玩家手动安排{PAWN_pronoun}去做事时，有 20% 的概率只回一句「马上到」，然后不接这活。\n - 救援、治疗、救火之类的急事不会鸽。&lt;/color&gt;</description>
+				<description>约{PAWN_nameDef}去做点什么的时候，{PAWN_pronoun}总是回得特别爽快：「随叫随到，马上，8点来。」{PAWN_pronoun}确实也来了，只不过是下辈子那个8点。嘴上答应得比谁都快。\n\n&lt;color=#00FF00&gt;【效果】\n - 玩家手动点右键给{PAWN_pronoun}派活时，有 20% 的概率只回一句「马上到」，然后不接这个活。\n - 救援、治疗、救火之类的急事不会鸽。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 	</TraitDef>

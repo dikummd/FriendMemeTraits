@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <!--
 	无限疯太阳能员工
 	地图上有带这个特性的人时，夜里的太阳能板也照常满功率发电（屋顶还是挡光）。
@@ -15,7 +15,7 @@
 		<degreeDatas>
 			<li>
 				<label>无限疯太阳能员工</label>
-				<description>{PAWN_nameDef}以前在「无限疯太阳能板公司」上过班。不知道为什么，只要{PAWN_pronoun}在场，太阳能板到了晚上也能发电。\n\n&lt;color=#00FF00&gt;【能力】\n - 地图上有带此特性的人时，太阳能板夜里也能满功率发电。\n - 屋顶盖住的太阳能板照样不发电。&lt;/color&gt;</description>
+				<description>{PAWN_nameDef}以前在「无限疯太阳能板公司」上班，那家公司号称“太阳不下班，我们不下班”。{PAWN_pronoun}至今没搞懂晚上是怎么发出来的电，但只要{PAWN_pronoun}在场，太阳能板到了夜里也照样满功率运转——代价是白天一晒太阳就困得睁不开眼，人也变得有点满嘴跑火车。\n\n&lt;color=#00FF00&gt;【效果】\n - 地图上有带此特性的人时，夜里的太阳能板也能满功率发电；被屋顶盖住的部分照样不发电。\n - 白天（天不黑时）工作速度 -20%、研究速度 -15%，并获得 -3 心情「白天犯困」。\n - 社交影响力 -20%、谈判能力 -15%、贸易价格改善 -8%：到处推销太阳能板把人缘和嘴皮子都磨没了。&lt;/color&gt;</description>
 				<statOffsets>
 					<SocialImpact>-0.20</SocialImpact>
 					<NegotiationAbility>-0.15</NegotiationAbility>

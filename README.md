@@ -100,6 +100,6 @@ FriendMemeTraits/
 
 ## 致谢
 
-- [青的更多特性2](https://steamcommunity.com/sharedfiles/filedetails/?id=3660313939) 的青茗、trigger：羁绊、稀有度、标签这套东西是借他们的，没有这个模组就没有联动这部分。
+- [青的更多特性2](https://steamcommunity.com/sharedfiles/filedetails/?id=3660313939) 的青茗、trigger：羁绊、稀有度、标签这套东西是借他们的，没有这个模组就没有本模组的附属内容。
 - [Harmony](https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077) 的 pardeike：这模组离不开它。
 - RimWorld 和 Ludeon Studios，还有一起想梗的各位朋友。

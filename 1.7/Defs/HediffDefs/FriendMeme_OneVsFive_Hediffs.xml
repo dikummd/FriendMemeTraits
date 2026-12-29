@@ -3,11 +3,14 @@
 	<!--
 		「大灭」：主动技能持续期间挂在施放者身上的状态。
 		2 小时（5000 tick）后由 HediffComp_Disappears 自动消失；被打倒时由 Hediff_OneVsFiveState 收尾。
+		Severity 表示「背水」层数（1 = 0 层 …… 6 = 5 层），每 0.5 秒按 8 格内敌人数量刷新；
+		下面 6 个 stage 的倍率已经按层数累乘好：
+		  近战伤害 = 1.4 × (1 + 0.12 × 层数) ；受到伤害 = 0.7 × (1 − 0.04 × 层数)
 	-->
 	<HediffDef>
 		<defName>FRIENDMEME_Hediff_OneVsFiveState</defName>
 		<label>大灭</label>
-		<description>“看我剑魔一打五！”</description>
+		<description>“看我剑魔一打五！”\n\n8 格内每有 1 个未倒下的敌人就多 1 层「背水」，最多 5 层（每层近战伤害 +12%、受到的伤害 -4%）。</description>
 		<hediffClass>FriendMemeTraits.Features.OneVsFive.Hediff_OneVsFiveState</hediffClass>
 		<defaultLabelColor>(1.0, 0.55, 0.25)</defaultLabelColor>
 		<isBad>false</isBad>
@@ -22,11 +25,80 @@
 		</comps>
 		<stages>
 			<li>
-				<minSeverity>0</minSeverity>
+				<label>背水 ×0</label>
+				<minSeverity>1</minSeverity>
 				<statFactors>
 					<MeleeDamageFactor>1.4</MeleeDamageFactor>
 					<IncomingDamageFactor>0.7</IncomingDamageFactor>
 				</statFactors>
+			</li>
+			<li>
+				<label>背水 ×1</label>
+				<minSeverity>2</minSeverity>
+				<statFactors>
+					<MeleeDamageFactor>1.568</MeleeDamageFactor>
+					<IncomingDamageFactor>0.672</IncomingDamageFactor>
+				</statFactors>
+			</li>
+			<li>
+				<label>背水 ×2</label>
+				<minSeverity>3</minSeverity>
+				<statFactors>
+					<MeleeDamageFactor>1.736</MeleeDamageFactor>
+					<IncomingDamageFactor>0.644</IncomingDamageFactor>
+				</statFactors>
+			</li>
+			<li>
+				<label>背水 ×3</label>
+				<minSeverity>4</minSeverity>
+				<statFactors>
+					<MeleeDamageFactor>1.904</MeleeDamageFactor>
+					<IncomingDamageFactor>0.616</IncomingDamageFactor>
+				</statFactors>
+			</li>
+			<li>
+				<label>背水 ×4</label>
+				<minSeverity>5</minSeverity>
+				<statFactors>
+					<MeleeDamageFactor>2.072</MeleeDamageFactor>
+					<IncomingDamageFactor>0.588</IncomingDamageFactor>
+				</statFactors>
+			</li>
+			<li>
+				<label>背水 ×5</label>
+				<minSeverity>6</minSeverity>
+				<statFactors>
+					<MeleeDamageFactor>2.24</MeleeDamageFactor>
+					<IncomingDamageFactor>0.56</IncomingDamageFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!--
+		「不灭」：背水满 5 层触发「不死」之后挂上的 3 秒无敌（180 tick）。
+		由 OneVsFiveUtility.TriggerCheatDeath 挂上；Patch_PawnHealthTracker_OneVsFiveUndying
+		在这个 Hediff 存在时把 PreApplyDamage 的伤害全部吸收掉。到点自动消失。
+	-->
+	<HediffDef>
+		<defName>FRIENDMEME_Hediff_OneVsFiveUndying</defName>
+		<label>不灭</label>
+		<description>大灭未熄。3 秒内免疫一切伤害。</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1.0, 0.55, 0.25)</defaultLabelColor>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<comps>
+			<li Class="HediffCompProperties_Disappears">
+				<disappearsAfterTicks>180</disappearsAfterTicks>
+				<showRemainingTime>true</showRemainingTime>
+			</li>
+		</comps>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
 			</li>
 		</stages>
 	</HediffDef>

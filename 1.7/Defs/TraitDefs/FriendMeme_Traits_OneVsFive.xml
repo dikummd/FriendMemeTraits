@@ -8,11 +8,12 @@
 <Defs>
 	<TraitDef>
 		<defName>FRIENDMEME_OneVsFive</defName>
-		<commonality>0.2</commonality>
+		<!-- UR 档：青的稀有度补丁会把 commonality 改成 0.001；这里也保持一致 -->
+		<commonality>0.001</commonality>
 		<degreeDatas>
 			<li>
 				<label>看我剑魔一打五</label>
-				<description>“你能再表演一下那个吗？”\n“还要来吗？”\n“对，就那个，快点！”\n“看我剑魔一打五！”\n\n{PAWN_nameDef}不知道从哪学来的这句台词，一喊出来就真当自己是剑魔。吼完之后{PAWN_pronoun}确实冲在最前面，也确实是最先被抬走的那个。\n\n&lt;color=#00FF00&gt;【效果】\n - 【主动】点技能按钮「看我剑魔一打五」：嘲讽 8 格内所有敌人优先攻击{PAWN_pronoun}，持续 2 小时；期间近战伤害 ×1.4、受到的伤害 ×0.7（冷却 3 天）。附近没有敌人也能用。\n - 大灭期间被打倒：10 格内其他己方殖民者获得 +4 心情「AHAHAHAHA」，持续 1 天。\n - 自己被救醒后获得 -6 心情「社死」，持续 2 天。&lt;/color&gt;</description>
+				<description>“你能再表演一下那个吗？”\n“还要来吗？”\n“对，就那个，快点！”\n“看我剑魔一打五！”\n\n{PAWN_nameDef}不知道从哪学来的这句台词，一喊出来就真当自己是剑魔。吼完之后{PAWN_pronoun}确实冲在最前面，也确实是最先被抬走的那个。\n\n&lt;color=#00FF00&gt;【效果】\n - 【主动】点技能「看我剑魔一打五」：嘲讽 8 格内敌人攻击自己 2 小时（冷却 3 天；没敌人也能用）。\n - 【背水】大灭期间，8 格内每有 1 个站着的敌人 +1 层：近战 +12%、受伤 -4%，最多 5 层。\n - 【嗜血】近战命中回复 3 点生命值 + 伤害的 20%（最多 20）。\n - 【不死】背水叠满时，首次致命伤改为留 1 点生命值并无敌 3 秒，之后清空背水并不再叠层（每次大灭一次）。\n - 【乘胜追击】每亲手击倒 1 个敌人续 6 分钟（最多回满 2 小时）。\n - 被打倒：10 格内友方殖民者 +4 心情「AHAHAHAHA」1 天；醒来后 -6 心情「社死」2 天。&lt;/color&gt;</description>
 			</li>
 		</degreeDatas>
 	</TraitDef>

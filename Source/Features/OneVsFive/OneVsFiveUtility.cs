@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace FriendMemeTraits.Features.OneVsFive;
@@ -16,14 +17,40 @@ internal static class OneVsFiveUtility
     /// <summary>翻车时，多远以内的队友会笑。</summary>
     internal const float LaughRadius = 10f;
 
+    /// <summary>「背水」最多叠 5 层（8 格内每 1 个未倒下的敌人算 1 层）。</summary>
+    internal const int MaxBackWaterStacks = 5;
+
+    /// <summary>每 30 tick（0.5 秒）重数一次 8 格内的敌人。</summary>
+    internal const int StackRefreshTicks = 30;
+
+    /// <summary>「嗜血」每次近战命中的固定回血量。</summary>
+    internal const float LifestealBase = 3f;
+
+    /// <summary>「嗜血」按这一刀实际伤害的比例回血。</summary>
+    internal const float LifestealDamagePercent = 0.20f;
+
+    /// <summary>「嗜血」单次上限。</summary>
+    internal const float LifestealMaxPerHit = 20f;
+
+    /// <summary>「乘胜追击」每击倒一个敌人续的时间：250 tick = 6 游戏分钟。</summary>
+    internal const int KillExtensionTicks = 250;
+
+    /// <summary>大灭最长 2 游戏小时 = 5000 tick（续时间也不能超过它）。</summary>
+    internal const int MaxStateTicks = 5000;
+
+    /// <summary>「不死」触发后的无敌时间：3 秒 = 180 tick。</summary>
+    internal const int CheatDeathInvulnerabilityTicks = 180;
+
     private const string StateHediffDefName = "FRIENDMEME_Hediff_OneVsFiveState";
     private const string PendingShameHediffDefName = "FRIENDMEME_Hediff_OneVsFivePendingShame";
+    private const string UndyingHediffDefName = "FRIENDMEME_Hediff_OneVsFiveUndying";
     private const string TauntedHediffDefName = "FRIENDMEME_Hediff_Taunted";
     private const string LaughThoughtDefName = "FRIENDMEME_AHAHAHAHA";
     private const string SocialDeathThoughtDefName = "FRIENDMEME_SocialDeath";
 
     private static HediffDef stateHediffDef;
     private static HediffDef pendingShameHediffDef;
+    private static HediffDef undyingHediffDef;
     private static HediffDef tauntedHediffDef;
     private static ThoughtDef laughThoughtDef;
     private static ThoughtDef socialDeathThoughtDef;
@@ -33,6 +60,9 @@ internal static class OneVsFiveUtility
 
     private static HediffDef PendingShameHediffDef =>
         pendingShameHediffDef ?? (pendingShameHediffDef = DefDatabase<HediffDef>.GetNamedSilentFail(PendingShameHediffDefName));
+
+    internal static HediffDef UndyingHediffDef =>
+        undyingHediffDef ?? (undyingHediffDef = DefDatabase<HediffDef>.GetNamedSilentFail(UndyingHediffDefName));
 
     internal static HediffDef TauntedHediffDef =>
         tauntedHediffDef ?? (tauntedHediffDef = DefDatabase<HediffDef>.GetNamedSilentFail(TauntedHediffDefName));
@@ -77,7 +107,9 @@ internal static class OneVsFiveUtility
             caster.health.RemoveHediff(existing);
         }
 
-        caster.health.AddHediff(HediffMaker.MakeHediff(stateDef, caster));
+        Hediff newState = HediffMaker.MakeHediff(stateDef, caster);
+        caster.health.AddHediff(newState);
+        (newState as Hediff_OneVsFiveState)?.RefreshBackWater();
         ApplyTaunt(caster);
         MoteMaker.ThrowText(caster.DrawPos, caster.Map, "看我剑魔一打五！", 3f);
     }
@@ -160,6 +192,231 @@ internal static class OneVsFiveUtility
         return pawn?.health?.hediffSet != null
             && stateDef != null
             && pawn.health.hediffSet.GetFirstHediffOfDef(stateDef) != null;
+    }
+
+    /// <summary>拿到这个人身上的「大灭」状态（不是我们模组的状态类就返回 null）。</summary>
+    internal static Hediff_OneVsFiveState GetState(Pawn pawn)
+    {
+        if (pawn?.health?.hediffSet == null)
+        {
+            return null;
+        }
+
+        HediffDef stateDef = StateHediffDef;
+        if (stateDef == null)
+        {
+            return null;
+        }
+
+        return pawn.health.hediffSet.GetFirstHediffOfDef(stateDef) as Hediff_OneVsFiveState;
+    }
+
+    /// <summary>身上有没有「不灭」（不死触发后的 3 秒无敌）。</summary>
+    internal static bool HasUndying(Pawn pawn)
+    {
+        HediffDef undyingDef = UndyingHediffDef;
+        return undyingDef != null
+            && pawn?.health?.hediffSet != null
+            && pawn.health.hediffSet.GetFirstHediffOfDef(undyingDef) != null;
+    }
+
+    /// <summary>
+    /// 「背水」：数一数施放者 8 格内有几个活着的敌人（最多数到 5 个就停）。
+    /// 只看同一张地图、没死、没倒下、和施放者敌对的 Pawn。
+    /// </summary>
+    internal static int CountNearbyEnemies(Pawn caster)
+    {
+        if (caster?.Map == null || !caster.Spawned)
+        {
+            return 0;
+        }
+
+        IReadOnlyList<Pawn> pawns = caster.Map.mapPawns.AllPawnsSpawned;
+        int count = 0;
+        for (int i = 0; i < pawns.Count; i++)
+        {
+            Pawn enemy = pawns[i];
+            if (enemy == null || enemy == caster || enemy.Dead || enemy.Downed || enemy.Map != caster.Map)
+            {
+                continue;
+            }
+
+            if (!enemy.HostileTo(caster) || !enemy.Position.InHorDistOf(caster.Position, TauntRadius))
+            {
+                continue;
+            }
+
+            count++;
+            if (count >= MaxBackWaterStacks)
+            {
+                break;
+            }
+        }
+
+        return count;
+    }
+
+    /// <summary>
+    /// 「嗜血」：一次近战命中之后，按这一刀实际打掉的伤害（totalDamageDealt）给施放者自己回血。
+    /// 回血量 = min(20, 3 + 0.2 × 伤害)，只治自己能愈合的伤（照青的 TryLifeSteal 写法：
+    /// 先随机挑一条伤，剩下的量再按顺序分给其它伤）。
+    /// </summary>
+    internal static void ApplyLifesteal(Pawn caster, float damageDealt)
+    {
+        if (caster?.health?.hediffSet == null || damageDealt <= 0f)
+        {
+            return;
+        }
+
+        float remaining = Mathf.Min(LifestealMaxPerHit, LifestealBase + damageDealt * LifestealDamagePercent);
+        if (remaining <= 0f)
+        {
+            return;
+        }
+
+        List<Hediff_Injury> injuries = new List<Hediff_Injury>();
+        caster.health.hediffSet.GetHediffs<Hediff_Injury>(
+            ref injuries,
+            x => HediffUtility.CanHealNaturally(x) || HediffUtility.CanHealFromTending(x));
+        if (injuries.Count == 0)
+        {
+            return;
+        }
+
+        Hediff_Injury first = injuries.RandomElement();
+        float before = first.Severity;
+        first.Heal(remaining);
+        remaining -= before - first.Severity;
+
+        if (remaining > 0.01f && injuries.Count > 1)
+        {
+            for (int i = 0; i < injuries.Count && remaining > 0.01f; i++)
+            {
+                Hediff_Injury injury = injuries[i];
+                if (injury == first || injury.Severity <= 0f)
+                {
+                    continue;
+                }
+
+                float injuryBefore = injury.Severity;
+                injury.Heal(remaining);
+                float healed = injuryBefore - injury.Severity;
+                if (healed > 0f)
+                {
+                    remaining -= healed;
+                }
+            }
+        }
+
+        if (caster.Spawned)
+        {
+            FleckMaker.ThrowMetaIcon(caster.Position, caster.Map, FleckDefOf.HealingCross, 0.42f);
+        }
+    }
+
+    /// <summary>
+    /// 「乘胜追击」：施放者在大灭期间亲手击倒（或击杀）一个敌人，剩余时间 +6 分钟（封顶 2 小时）。
+    /// 同一场大灭里同一个敌人只算一次。
+    /// </summary>
+    internal static void NotifyEnemyDefeated(Pawn killer, Pawn victim)
+    {
+        if (killer == null || victim == null || killer == victim || killer.Dead)
+        {
+            return;
+        }
+
+        Hediff_OneVsFiveState state = GetState(killer);
+        if (state == null || !victim.HostileTo(killer))
+        {
+            return;
+        }
+
+        if (!state.TryCreditVictim(victim))
+        {
+            return;
+        }
+
+        if (state.ExtendDuration(KillExtensionTicks) && killer.Spawned)
+        {
+            MoteMaker.ThrowText(killer.DrawPos, killer.Map, "乘胜追击 +6 分钟", 3f);
+        }
+    }
+
+    /// <summary>
+    /// 「不死」：背水 5 层时挨了会倒地/致死的伤。不回倒也不死：
+    /// 把伤治到只剩 1 点生命（留一口气）、清空背水并标记本次大灭已用过、
+    /// 挂上 3 秒无敌的「不灭」Hediff。由 CheckForStateChange 的前缀补丁调用。
+    /// </summary>
+    internal static void TriggerCheatDeath(Pawn pawn, Hediff_OneVsFiveState state, Hediff_Injury lethalInjury)
+    {
+        if (pawn?.health == null || state == null)
+        {
+            return;
+        }
+
+        state.MarkCheatDeathUsed();
+        Pawn_HealthTracker health = pawn.health;
+
+        HealInjuriesToSafe(pawn, lethalInjury);
+
+        HediffDef undyingDef = UndyingHediffDef;
+        if (undyingDef != null && health.hediffSet.GetFirstHediffOfDef(undyingDef) == null)
+        {
+            health.AddHediff(HediffMaker.MakeHediff(undyingDef, pawn));
+        }
+
+        if (pawn.Spawned)
+        {
+            MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, "大灭不灭！", 3f);
+        }
+    }
+
+    /// <summary>
+    /// 不死/不灭期间的回血：其它伤全治好，只给 keepOne 留 1 点 Severity（= 留 1 点生命）；
+    /// 留 1 点仍会被判定倒地或死亡的话，就把伤全治好。keepOne 传 null 就是全治。
+    /// 调用方必须自己在 CheckForStateChange 前缀的 resolving 保护里调用。
+    /// </summary>
+    internal static void HealInjuriesToSafe(Pawn pawn, Hediff_Injury keepOne)
+    {
+        Pawn_HealthTracker health = pawn?.health;
+        if (health?.hediffSet == null)
+        {
+            return;
+        }
+
+        List<Hediff_Injury> injuries = new List<Hediff_Injury>();
+        health.hediffSet.GetHediffs<Hediff_Injury>(ref injuries, x => x.Severity > 0f);
+
+        for (int i = 0; i < injuries.Count; i++)
+        {
+            Hediff_Injury injury = injuries[i];
+            float healAmount = injury == keepOne ? injury.Severity - 1f : injury.Severity;
+            if (healAmount > 0f)
+            {
+                injury.Heal(healAmount);
+            }
+        }
+
+        if (health.ShouldBeDead() || health.ShouldBeDowned())
+        {
+            for (int i = 0; i < injuries.Count; i++)
+            {
+                Hediff_Injury injury = injuries[i];
+                if (injury.Severity > 0f)
+                {
+                    injury.Heal(injury.Severity);
+                }
+            }
+        }
+    }
+
+    /// <summary>
+    /// 不死触发后的 3 秒无敌里（「不灭」还在），同一次伤害剩下的部位伤也不能把人打倒。
+    /// 由 CheckForStateChange 前缀在「会倒/会死」时调用。
+    /// </summary>
+    internal static void HealWhileUndying(Pawn pawn)
+    {
+        HealInjuriesToSafe(pawn, null);
     }
 
     /// <summary>

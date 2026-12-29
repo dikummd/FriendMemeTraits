@@ -3,7 +3,18 @@
 	<!-- EN: 大灭 -->
 	<FRIENDMEME_Hediff_OneVsFiveState.label>World Ender</FRIENDMEME_Hediff_OneVsFiveState.label>
 	<!-- EN: “看我剑魔一打五！” -->
-	<FRIENDMEME_Hediff_OneVsFiveState.description>"Watch my Aatrox 1v5!"</FRIENDMEME_Hediff_OneVsFiveState.description>
+	<FRIENDMEME_Hediff_OneVsFiveState.description>"Watch my Aatrox 1v5!"\n\nEvery standing enemy within 8 tiles grants 1 stack of Last Stand, up to 5 (each stack: melee damage +12%, damage taken -4%).</FRIENDMEME_Hediff_OneVsFiveState.description>
+	<FRIENDMEME_Hediff_OneVsFiveState.stages.0.label>Last Stand ×0</FRIENDMEME_Hediff_OneVsFiveState.stages.0.label>
+	<FRIENDMEME_Hediff_OneVsFiveState.stages.1.label>Last Stand ×1</FRIENDMEME_Hediff_OneVsFiveState.stages.1.label>
+	<FRIENDMEME_Hediff_OneVsFiveState.stages.2.label>Last Stand ×2</FRIENDMEME_Hediff_OneVsFiveState.stages.2.label>
+	<FRIENDMEME_Hediff_OneVsFiveState.stages.3.label>Last Stand ×3</FRIENDMEME_Hediff_OneVsFiveState.stages.3.label>
+	<FRIENDMEME_Hediff_OneVsFiveState.stages.4.label>Last Stand ×4</FRIENDMEME_Hediff_OneVsFiveState.stages.4.label>
+	<FRIENDMEME_Hediff_OneVsFiveState.stages.5.label>Last Stand ×5</FRIENDMEME_Hediff_OneVsFiveState.stages.5.label>
+
+	<!-- EN: 不灭 -->
+	<FRIENDMEME_Hediff_OneVsFiveUndying.label>Undying</FRIENDMEME_Hediff_OneVsFiveUndying.label>
+	<!-- EN: 大灭未熄。3 秒内免疫一切伤害。 -->
+	<FRIENDMEME_Hediff_OneVsFiveUndying.description>World Ender has not gone out. Immune to all damage for 3 seconds.</FRIENDMEME_Hediff_OneVsFiveUndying.description>
 
 	<!-- EN: 社死预定 -->
 	<FRIENDMEME_Hediff_OneVsFivePendingShame.label>Social Death Pending</FRIENDMEME_Hediff_OneVsFivePendingShame.label>

@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Defs>
 	<!--
 		看我剑魔一打五的主动技能。
@@ -9,7 +9,7 @@
 	<AbilityDef>
 		<defName>FRIENDMEME_Ability_OneVsFive</defName>
 		<label>看我剑魔一打五</label>
-		<description>大喊一声「看我剑魔一打五！」，嘲讽 8 格内所有敌人优先攻击自己，持续 2 小时。\n\n期间近战伤害 ×1.4，受到的伤害 ×0.7。\n\n要是在这段时间里被打倒，周围的队友会获得「AHAHAHAHA」，而自己会获得「社死」。附近没有敌人时也可以使用。</description>
+		<description>大喊一声「看我剑魔一打五！」，嘲讽 8 格内所有敌人优先攻击自己，持续 2 小时。\n\n【背水】大灭期间，8 格内每有 1 个站着的敌人 +1 层：近战伤害 +12%、受伤 -4%，最多 5 层。\n【嗜血】近战命中回复 3 点生命值 + 伤害的 20%（最多 20）。\n【不死】背水叠满时，首次致命伤改为留 1 点生命值并无敌 3 秒，之后清空背水并不再叠层（每次大灭一次）。\n【乘胜追击】每亲手击倒 1 个敌人续 6 分钟（最多回满 2 小时）。\n\n附近没有敌人也可以使用；冷却 3 天。被打倒时周围的队友会获得「AHAHAHAHA」，自己会获得「社死」。</description>
 		<iconPath>FriendMeme/OneVsFive</iconPath>
 		<!-- 冷却 3 个游戏日：3 × 60000 = 180000 tick -->
 		<cooldownTicksRange>180000</cooldownTicksRange>

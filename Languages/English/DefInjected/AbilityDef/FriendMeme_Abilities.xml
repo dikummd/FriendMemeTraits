@@ -1,7 +1,7 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 	<!-- EN: 看我剑魔一打五 -->
 	<FRIENDMEME_Ability_OneVsFive.label>Watch My Aatrox 1v5</FRIENDMEME_Ability_OneVsFive.label>
 	<!-- EN: 大喊一声「看我剑魔一打五！」，嘲讽 8 格内所有敌人优先攻击自己，持续 2 小时。\n\n期间近战伤害 ×1.4，受到的伤害 ×0.7。\n\n要是在这段时间里被打倒，周围的队友会获得「AHAHAHAHA」，而自己会获得「社死」。附近没有敌人时也可以使用。 -->
-	<FRIENDMEME_Ability_OneVsFive.description>Shout "Watch my Aatrox 1v5!" and taunt all enemies within 8 tiles to attack you for 2 hours.\n\nWhile active: melee damage ×1.4, damage taken ×0.7.\n\nIf you are downed during this time, nearby allies gain "AHAHAHAHA" and you get "Social Death". Can be used even with no enemies nearby.</FRIENDMEME_Ability_OneVsFive.description>
+	<FRIENDMEME_Ability_OneVsFive.description>Shout "Watch my Aatrox 1v5!" and taunt enemies within 8 tiles into attacking you for 2 hours.\n\n[Last Stand] During World Ender, each standing enemy within 8 tiles grants +1 stack: melee +12%, damage taken -4%, up to 5 stacks.\n[Bloodthirst] Melee hits heal 3 HP + 20% of damage dealt (max 20).\n[Undying] At 5 Last Stand stacks, the first lethal blow leaves you at 1 HP and grants 3 seconds of invulnerability, then clears Last Stand and no more stacks can be gained this World Ender (once per World Ender).\n[Pursuit] Each enemy you personally down adds 6 minutes (up to the full 2 hours).\n\nUsable with no enemies nearby; 3-day cooldown. If downed, nearby allies gain "AHAHAHAHA" and you get "Social Death".</FRIENDMEME_Ability_OneVsFive.description>
 </LanguageData>

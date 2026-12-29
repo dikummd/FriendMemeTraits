@@ -50,12 +50,12 @@
 		</value>
 	</Operation>
 
-	<!-- 看我剑魔一打五：R 档稀有度 + 「好友梗」标签 + 「滑稽特遣队」羁绊状态 -->
+	<!-- 看我剑魔一打五：UR 档稀有度 + 「好友梗」标签 + 「滑稽特遣队」羁绊状态 -->
 	<Operation Class="PatchOperationAddModExtension">
 		<xpath>Defs/TraitDef[defName="FRIENDMEME_OneVsFive"]</xpath>
 		<value>
 			<li Class="QING_Traits.TraitRaritySystem.TraitRarityExtension">
-				<rarity>R</rarity>
+				<rarity>UR</rarity>
 			</li>
 			<li Class="QING_Traits.TraitAbilityExtension">
 				<!-- 用青2的特性能力扩展发放主动技能；角色编辑器、读档和常规途径都由青的组件统一补/收 -->

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	看我剑魔一打五的自制特效（FleckDef）：贴图在 Textures/FriendMeme/Fx/ 下，512×512 RGBA，颜色已烘进 PNG。
+	- Slash：一字斩（嗜血命中时在目标处）
+	- Ring：冲击环（开大 / 背水满 5 层）
+	- Crack：放射裂纹（不死 / 乘胜追击）
+	全部继承原版 FleckBase（FleckSystemStatic），挂点和动画参数由 OneVsFiveFx.cs 控制。
+-->
+<Defs>
+	<FleckDef ParentName="FleckBase">
+		<defName>FRIENDMEME_Fx_Slash</defName>
+		<graphicData>
+			<texPath>FriendMeme/Fx/Slash</texPath>
+			<graphicClass>Graphic_Fleck</graphicClass>
+			<shaderType>MoteGlow</shaderType>
+			<drawSize>2.6,2.6</drawSize>
+		</graphicData>
+		<altitudeLayer>MoteOverhead</altitudeLayer>
+		<fadeInTime>0.02</fadeInTime>
+		<solidTime>0.06</solidTime>
+		<fadeOutTime>0.20</fadeOutTime>
+	</FleckDef>
+
+	<FleckDef ParentName="FleckBase">
+		<defName>FRIENDMEME_Fx_Ring</defName>
+		<graphicData>
+			<texPath>FriendMeme/Fx/Ring</texPath>
+			<graphicClass>Graphic_Fleck</graphicClass>
+			<shaderType>MoteGlow</shaderType>
+			<drawSize>2.8,2.8</drawSize>
+		</graphicData>
+		<altitudeLayer>MoteOverhead</altitudeLayer>
+		<fadeInTime>0.03</fadeInTime>
+		<solidTime>0.06</solidTime>
+		<fadeOutTime>0.32</fadeOutTime>
+		<growthRate>0.9</growthRate>
+	</FleckDef>
+
+	<FleckDef ParentName="FleckBase">
+		<defName>FRIENDMEME_Fx_Crack</defName>
+		<graphicData>
+			<texPath>FriendMeme/Fx/Crack</texPath>
+			<graphicClass>Graphic_Fleck</graphicClass>
+			<shaderType>MoteGlow</shaderType>
+			<drawSize>3.0,3.0</drawSize>
+		</graphicData>
+		<altitudeLayer>LowPlant</altitudeLayer>
+		<fadeInTime>0.02</fadeInTime>
+		<solidTime>0.30</solidTime>
+		<fadeOutTime>0.45</fadeOutTime>
+		<growthRate>0.25</growthRate>
+	</FleckDef>
+</Defs>

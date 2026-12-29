@@ -21,6 +21,14 @@
   - 「不死」：金色「不死！」+ 大爆闪 + 火光/热浪 + `DoShake(0.45, 90)`；有 Anomaly 时附 `EffecterDefOf.DeathRefusalUse`（维持 120 tick）。
   - 「乘胜追击」：目标位置橙色爆点 + 火光/火花。
 
+### 自制特效接入（`Textures/FriendMeme/Fx/` + `1.7/Defs/Flecks/FriendMeme_OneVsFive_Fx.xml`）
+
+- 新增 3 个 FleckDef（`ParentName="FleckBase"`，`Graphic_Fleck` + `MoteGlow`）：`FRIENDMEME_Fx_Slash`、`FRIENDMEME_Fx_Ring`、`FRIENDMEME_Fx_Crack`；贴图 512×512 RGBA，颜色已烘进 PNG。
+- **Slash**（选定的「一字切」）：【嗜血】命中时在目标位置放，方向取「攻击方向 + 90°」横切，再随机 ±22°、随机缩放 0.92–1.15。
+- **Ring**：开大时放（scale 1），背水叠满 5 层时再放一个小的（scale 0.8）；FleckDef 带 `growthRate 0.9` 向外扩散。
+- **Crack**：触发「不死」时脚下放（scale 1.2），「乘胜追击」时目标位置放（scale 0.8，随机旋转）。
+- 原版 Fleck/震屏那一层保留，只是叠上新贴图。
+
 ### 修复
 
 - 「乘胜追击」的击杀路径：原先挂在 `Pawn.Kill` 之后，跑完时目标已 `Destroyed`，`HostileTo` 恒为 false，直接打死敌人拿不到续时。改为在 `Pawn.Kill` 前缀里判定并记功（击倒仍走 `MakeDowned` 后缀）。

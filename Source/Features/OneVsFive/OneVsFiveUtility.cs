@@ -276,7 +276,7 @@ internal static class OneVsFiveUtility
     }
 
     /// <summary>「嗜血」的 Postfix 入口（原版与 CE 共用）：有实际伤害、人还站着就按伤害回血。</summary>
-    internal static void ApplyLifestealIfHit(Pawn caster, DamageWorker.DamageResult result)
+    internal static void ApplyLifestealIfHit(Pawn caster, DamageWorker.DamageResult result, Pawn victim = null)
     {
         if (result == null || result.totalDamageDealt <= 0f)
         {
@@ -289,6 +289,11 @@ internal static class OneVsFiveUtility
         }
 
         ApplyLifesteal(caster, result.totalDamageDealt);
+
+        if (victim != null)
+        {
+            OneVsFiveFx.PlaySlash(caster, victim);
+        }
     }
 
     /// <summary>

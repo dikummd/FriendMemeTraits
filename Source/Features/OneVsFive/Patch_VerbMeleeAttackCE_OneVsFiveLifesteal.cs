@@ -38,13 +38,13 @@ internal static class Patch_VerbMeleeAttackCE_OneVsFiveLifesteal
         __state = OneVsFiveUtility.IsLifestealHit(__instance, target);
     }
 
-    private static void Postfix(Verb __instance, DamageWorker.DamageResult __result, bool __state)
+    private static void Postfix(Verb __instance, LocalTargetInfo target, DamageWorker.DamageResult __result, bool __state)
     {
         if (!__state)
         {
             return;
         }
 
-        OneVsFiveUtility.ApplyLifestealIfHit(__instance.CasterPawn, __result);
+        OneVsFiveUtility.ApplyLifestealIfHit(__instance.CasterPawn, __result, target.Pawn);
     }
 }

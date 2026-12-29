@@ -15,7 +15,19 @@ internal static class OneVsFiveFx
     private static readonly Color BackWaterText = new Color(1f, 0.62f, 0.25f);
     private static readonly Color UndyingText = new Color(1f, 0.86f, 0.35f);
 
-    /// <summary>开大瞬间：橙色爆闪 + 火光 + 热浪 + 几团烟尘 + 轻震屏。</summary>
+    private const string SlashDefName = "FRIENDMEME_Fx_Slash";
+    private const string RingDefName = "FRIENDMEME_Fx_Ring";
+    private const string CrackDefName = "FRIENDMEME_Fx_Crack";
+
+    private static FleckDef slashDef;
+    private static FleckDef ringDef;
+    private static FleckDef crackDef;
+
+    private static FleckDef SlashDef => slashDef ?? (slashDef = DefDatabase<FleckDef>.GetNamedSilentFail(SlashDefName));
+    private static FleckDef RingDef => ringDef ?? (ringDef = DefDatabase<FleckDef>.GetNamedSilentFail(RingDefName));
+    private static FleckDef CrackDef => crackDef ?? (crackDef = DefDatabase<FleckDef>.GetNamedSilentFail(CrackDefName));
+
+    /// <summary>开大瞬间：橙色爆闪 + 火光 + 热浪 + 几团烟尘 + 冲击环 + 轻震屏。</summary>
     internal static void PlayCast(Pawn caster)
     {
         if (caster == null || !caster.Spawned || caster.Map == null)
@@ -33,6 +45,7 @@ internal static class OneVsFiveFx
             FleckMaker.ThrowDustPuff(caster.Position, map, 1.3f);
         }
 
+        SpawnCustom(RingDef, caster.Position.ToVector3Shifted(), map, 1f, 0f);
         DoShake(0.25f, 60);
     }
 
@@ -53,6 +66,7 @@ internal static class OneVsFiveFx
         if (stacks >= OneVsFiveUtility.MaxBackWaterStacks)
         {
             FleckMaker.Static(pos, map, FleckDefOf.ExplosionFlash, 1.2f);
+            SpawnCustom(RingDef, pawn.Position.ToVector3Shifted(), map, 0.8f, 0f);
             DoShake(0.12f, 30);
         }
     }
@@ -90,6 +104,7 @@ internal static class OneVsFiveFx
         FleckMaker.Static(pos, map, FleckDefOf.ExplosionFlash, 2f);
         FleckMaker.ThrowFireGlow(pos, map, 1.5f);
         FleckMaker.ThrowHeatGlow(pawn.Position, map, 1.3f);
+        SpawnCustom(CrackDef, pawn.Position.ToVector3Shifted(), map, 1.2f, Rand.Range(0f, 360f));
 
         if (ModsConfig.AnomalyActive && EffecterDefOf.DeathRefusalUse != null)
         {
@@ -113,6 +128,42 @@ internal static class OneVsFiveFx
         FleckMaker.Static(pos, map, FleckDefOf.ExplosionFlash, 0.75f);
         FleckMaker.ThrowFireGlow(pos, map, 0.8f);
         FleckMaker.ThrowMicroSparks(pos, map);
+        SpawnCustom(CrackDef, pos, map, 0.8f, Rand.Range(0f, 360f));
+    }
+
+    /// <summary>
+    /// 嗜血命中：在敌方身上放一张「一字斩」。
+    /// 斩线方向取「攻击方向 + 90°」（横切过去），再随机 ±22°，每次略有变化。
+    /// 贴图本身是左下→右上的斜线（世界角度约 +32°）；FleckCreationData.rotation 在 RimWorld 里是顺时针，
+    /// 所以 rotation = 32 − 目标角度。
+    /// </summary>
+    internal static void PlaySlash(Pawn caster, Pawn victim)
+    {
+        if (caster == null || victim == null || !caster.Spawned || caster.Map == null)
+        {
+            return;
+        }
+
+        Map map = caster.Map;
+        Vector3 pos = victim.Position.ToVector3Shifted();
+        Vector3 dir = pos - caster.Position.ToVector3Shifted();
+        float attackAngle = Mathf.Atan2(dir.z, dir.x) * Mathf.Rad2Deg;
+        float cutAngle = attackAngle + 90f + Rand.Range(-22f, 22f);
+        float rotation = 32f - cutAngle;
+        SpawnCustom(SlashDef, pos, map, Rand.Range(0.92f, 1.15f), rotation);
+    }
+
+    /// <summary>放一个自制 Fleck（取不到 def 就跳过，不报错）。</summary>
+    private static void SpawnCustom(FleckDef def, Vector3 pos, Map map, float scale, float rotation)
+    {
+        if (def == null || map?.flecks == null)
+        {
+            return;
+        }
+
+        FleckCreationData data = FleckMaker.GetDataStatic(pos, map, def, scale);
+        data.rotation = rotation;
+        map.flecks.CreateFleck(data);
     }
 
     private static void DoShake(float magnitude, int duration)

@@ -70,18 +70,28 @@ public sealed class Hediff_OneVsFiveState : HediffWithComps
     }
 
     /// <summary>按 8 格内活着的敌人数重算背水层数；不死触发过以后本次大灭不再获得背水。</summary>
-    public void RefreshBackWater()
+    public void RefreshBackWater(bool showStackUp = true)
     {
         if (pawn == null || pawn.Dead || pawn.Map == null)
         {
             return;
         }
 
+        int oldStacks = BackWaterStacks;
         int stacks = cheatDeathUsed ? 0 : OneVsFiveUtility.CountNearbyEnemies(pawn);
         float newSeverity = ZeroStackSeverity + stacks;
         if (!Mathf.Approximately(Severity, newSeverity))
         {
             Severity = newSeverity;
+            if (showStackUp && stacks > oldStacks && pawn.Spawned)
+            {
+                OneVsFiveFx.PlayStackUp(pawn, stacks);
+            }
+        }
+
+        if (stacks > 0 && pawn.Spawned)
+        {
+            OneVsFiveFx.PlayBackWaterAmbient(pawn, stacks);
         }
     }
 

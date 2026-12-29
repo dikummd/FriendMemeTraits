@@ -109,7 +109,8 @@ internal static class OneVsFiveUtility
 
         Hediff newState = HediffMaker.MakeHediff(stateDef, caster);
         caster.health.AddHediff(newState);
-        (newState as Hediff_OneVsFiveState)?.RefreshBackWater();
+        (newState as Hediff_OneVsFiveState)?.RefreshBackWater(false);
+        OneVsFiveFx.PlayCast(caster);
         ApplyTaunt(caster);
         MoteMaker.ThrowText(caster.DrawPos, caster.Map, "看我剑魔一打五！", 3f);
     }
@@ -257,6 +258,40 @@ internal static class OneVsFiveUtility
     }
 
     /// <summary>
+    /// 「嗜血」的前置判定（原版 Verb_MeleeAttackDamage 与 Combat Extended 的 Verb_MeleeAttackCE 共用）：
+    /// 施放者必须活着、在场上、带大灭，目标是另一个活着的敌人。
+    /// 必须在伤害之前判断——一刀打死后 victim 已 Destroyed，HostileTo 恒 false。
+    /// </summary>
+    internal static bool IsLifestealHit(Verb verb, LocalTargetInfo target)
+    {
+        Pawn caster = verb?.CasterPawn;
+        Pawn victim = target.Pawn;
+        return caster != null
+            && victim != null
+            && victim != caster
+            && !caster.Dead
+            && caster.Spawned
+            && victim.HostileTo(caster)
+            && GetState(caster) != null;
+    }
+
+    /// <summary>「嗜血」的 Postfix 入口（原版与 CE 共用）：有实际伤害、人还站着就按伤害回血。</summary>
+    internal static void ApplyLifestealIfHit(Pawn caster, DamageWorker.DamageResult result)
+    {
+        if (result == null || result.totalDamageDealt <= 0f)
+        {
+            return;
+        }
+
+        if (caster == null || caster.Dead || !caster.Spawned)
+        {
+            return;
+        }
+
+        ApplyLifesteal(caster, result.totalDamageDealt);
+    }
+
+    /// <summary>
     /// 「嗜血」：一次近战命中之后，按这一刀实际打掉的伤害（totalDamageDealt）给施放者自己回血。
     /// 回血量 = min(20, 3 + 0.2 × 伤害)，只治自己能愈合的伤（照青的 TryLifeSteal 写法：
     /// 先随机挑一条伤，剩下的量再按顺序分给其它伤）。
@@ -268,11 +303,12 @@ internal static class OneVsFiveUtility
             return;
         }
 
-        float remaining = Mathf.Min(LifestealMaxPerHit, LifestealBase + damageDealt * LifestealDamagePercent);
-        if (remaining <= 0f)
+        float healBudget = Mathf.Min(LifestealMaxPerHit, LifestealBase + damageDealt * LifestealDamagePercent);
+        if (healBudget <= 0f)
         {
             return;
         }
+        float remaining = healBudget;
 
         List<Hediff_Injury> injuries = new List<Hediff_Injury>();
         caster.health.hediffSet.GetHediffs<Hediff_Injury>(
@@ -308,8 +344,10 @@ internal static class OneVsFiveUtility
             }
         }
 
-        if (caster.Spawned)
+        float totalHealed = healBudget - remaining;
+        if (totalHealed > 0.01f && caster.Spawned)
         {
+            MoteMaker.ThrowText(caster.DrawPos, caster.Map, "嗜血 +" + Mathf.RoundToInt(totalHealed), new Color(0.45f, 1f, 0.55f), 2f);
             FleckMaker.ThrowMetaIcon(caster.Position, caster.Map, FleckDefOf.HealingCross, 0.42f);
         }
     }
@@ -339,6 +377,7 @@ internal static class OneVsFiveUtility
         if (state.ExtendDuration(KillExtensionTicks) && killer.Spawned)
         {
             MoteMaker.ThrowText(killer.DrawPos, killer.Map, "乘胜追击 +6 分钟", 3f);
+            OneVsFiveFx.PlayPursuit(killer, victim);
         }
     }
 
@@ -367,7 +406,7 @@ internal static class OneVsFiveUtility
 
         if (pawn.Spawned)
         {
-            MoteMaker.ThrowText(pawn.DrawPos, pawn.Map, "大灭不灭！", 3f);
+            OneVsFiveFx.PlayCheatDeath(pawn);
         }
     }
 
